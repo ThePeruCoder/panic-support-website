@@ -31,7 +31,7 @@ export default function IslamicComfortSettings() {
           aria-labelledby="islamic-comfort-label"
           onClick={() => setOptedIn(!optedIn)}
           className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border transition-colors ${
-            optedIn ? 'border-glow-400 bg-glow-400' : 'border-white/10 bg-night-700'
+            optedIn ? 'border-glow-400 bg-glow-400' : 'border-night-700/60 bg-night-700'
           }`}
         >
           <span

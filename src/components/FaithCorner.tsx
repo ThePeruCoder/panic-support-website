@@ -564,7 +564,7 @@ export default function FaithCorner() {
                 className={`flex-1 rounded-2xl border py-2.5 text-sm font-medium ${
                   kind === k.id
                     ? 'border-glow-400/50 bg-glow-500/15 text-glow-300'
-                    : 'border-white/10 text-mist-500'
+                    : 'border-night-700/60 text-mist-500'
                 }`}
               >
                 {k.label}

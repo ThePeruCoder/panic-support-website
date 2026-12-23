@@ -601,7 +601,7 @@ export function EmergencyMap() {
           <div className="mt-4 space-y-2">
             <PrimaryButton onClick={findHospitals}>Try again</PrimaryButton>
             <a
-              className="flex min-h-11 items-center justify-center rounded-2xl border border-white/10 px-4 text-sm font-medium text-mist-100"
+              className="flex min-h-11 items-center justify-center rounded-2xl border border-night-700/60 px-4 text-sm font-medium text-mist-100"
               href={MAPS_FALLBACK_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -629,7 +629,7 @@ export function EmergencyMap() {
               onKeyDown={(e) => { if (e.key === 'Enter') void findFromManualPlace(); }}
               placeholder="Place name or latitude, longitude"
               aria-label="Place name or coordinates"
-              className="min-h-11 flex-1 rounded-2xl border border-white/10 bg-night-900/60 px-4 text-sm text-mist-100"
+              className="min-h-11 flex-1 rounded-2xl border border-night-700/60 bg-night-900/60 px-4 text-sm text-mist-100"
             />
             <PrimaryButton onClick={() => void findFromManualPlace()} disabled={!manualPlace.trim()}>
               Search hospitals there
@@ -751,7 +751,7 @@ export function EmergencyMap() {
             {notice}
           </p>
           <a
-            className="mt-2 flex min-h-11 items-center justify-center rounded-2xl border border-white/10 px-4 text-sm font-medium text-mist-100"
+            className="mt-2 flex min-h-11 items-center justify-center rounded-2xl border border-night-700/60 px-4 text-sm font-medium text-mist-100"
             href={MAPS_FALLBACK_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -774,7 +774,7 @@ export function EmergencyMap() {
             <button
               type="button"
               onClick={findHospitals}
-              className="min-h-11 rounded-full border border-white/10 px-4 text-sm font-medium text-mist-100"
+              className="min-h-11 rounded-full border border-night-700/60 px-4 text-sm font-medium text-mist-100"
             >
               Refresh location
             </button>
@@ -788,7 +788,7 @@ export function EmergencyMap() {
                 emergency, contact your local emergency service.
               </p>
               <a
-                className="mt-3 flex min-h-11 items-center justify-center rounded-2xl border border-white/10 px-4 text-sm font-medium text-mist-100"
+                className="mt-3 flex min-h-11 items-center justify-center rounded-2xl border border-night-700/60 px-4 text-sm font-medium text-mist-100"
                 href={MAPS_FALLBACK_URL}
                 target="_blank"
                 rel="noopener noreferrer"

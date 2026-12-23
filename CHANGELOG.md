@@ -8,6 +8,13 @@ when changes landed in the repository, not when they were deployed.
 
 ### Added
 
+- 2026-12-23: Five new calm themes (Ocean Mist, Forest Sage, Lavender Dusk,
+  Rose Dawn, Midnight) alongside Day, Night, and Read, with a swatch picker in
+  Settings and Bangla theme names.
+- 2026-12-23: New breathing-orb-and-leaf logo across the sidebar, mobile
+  header, About page, favicon, PWA icons (including maskable), and social
+  preview image.
+
 - 2026-12-16: Added email verification for email/password accounts and a Google
   sign-in option. Guest Panic Mode is still available without an account.
 - 2026-12-16: Added a public About page in English and Bangla, available to
@@ -19,6 +26,13 @@ when changes landed in the repository, not when they were deployed.
   exposure hierarchy builder in Practice Studio.
 
 ### Changed
+
+- 2026-12-23: Calmer, cooler, more professional UI: a gentle home hero with
+  one "I need calm now" action and mood check-in, a single feature grid, a
+  soft progress empty state for new users, unified card surfaces with visible
+  hairline borders in light themes, a larger Panic Mode breathing orb showing
+  only the phase word, larger tap targets, and Bangla strings for the quote
+  card and sleep log.
 
 - 2026-12-16: Added an ESLint setup for contributors to check TypeScript and
   React code with `npm run lint`.

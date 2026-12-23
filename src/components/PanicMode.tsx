@@ -50,7 +50,6 @@ function BreathingGuide() {
   const [running, setRunning] = useState(false);
   const [patternId, setPatternId] = useState<'calm' | 'box' | 'relax'>('calm');
   const [phase, setPhase] = useState<Phase>('in');
-  const [cycles, setCycles] = useState(0);
   const timer = useRef<number | null>(null);
 
   const pattern = BREATH_PATTERNS.find((p) => p.id === patternId) ?? BREATH_PATTERNS[0];
@@ -94,7 +93,6 @@ function BreathingGuide() {
     timer.current = window.setTimeout(() => {
       setPhase((p) => {
         const next = findNext(p);
-        if (next === 'in') setCycles((c) => c + 1);
         return next;
       });
     }, duration * 1000);
@@ -124,7 +122,7 @@ function BreathingGuide() {
               className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium ${
                 patternId === p.id
                   ? 'border-glow-400 bg-glow-500/15 text-glow-300'
-                  : 'border-white/10 text-mist-300 hover:border-glow-400/30 hover:bg-night-900/60'
+                  : 'border-night-700/60 text-mist-300 hover:border-glow-400/30 hover:bg-night-900/60'
               }`}
             >
               {t(p.labelKey)}
@@ -133,11 +131,10 @@ function BreathingGuide() {
         </div>
         <button
           onClick={() => {
-            setCycles(0);
             setPhase('in');
             setRunning(true);
           }}
-          className="min-h-11 rounded-full border border-glow-400/35 bg-glow-400/15 px-6 py-2.5 text-sm font-medium text-glow-300 hover:bg-glow-400/25"
+          className="min-h-14 rounded-full border border-glow-400/35 bg-glow-400/15 px-8 text-base font-medium text-glow-300 hover:bg-glow-400/25"
         >
           {t('panic.startBreathing')}
         </button>
@@ -145,48 +142,45 @@ function BreathingGuide() {
     );
   }
 
+  const expanded = phase === 'in' || phase === 'hold';
   return (
     <div className="text-center">
-      <div className="mb-1 flex h-48 items-center justify-center">
+      {/* One calm scene: a large, slow orb and a single phase word.
+          Pattern metadata stays hidden while breathing. */}
+      <div className="mb-2 flex h-64 items-center justify-center sm:h-72">
         <div className="relative grid place-items-center">
           <div
-            className="absolute rounded-full bg-glow-400/10"
+            aria-hidden="true"
+            className="breathing-halo absolute rounded-full"
             style={{
-              width: phase === 'in' || phase === 'hold' ? 176 : 116,
-              height: phase === 'in' || phase === 'hold' ? 176 : 116,
+              width: expanded ? 264 : 176,
+              height: expanded ? 264 : 176,
               transition: `width ${durationOf(phase)}s ease-in-out, height ${durationOf(phase)}s ease-in-out`,
             }}
           />
           <div
-            className="rounded-full border border-glow-300/50 bg-glow-400/20 shadow-[0_0_40px_rgba(125,206,180,0.25)]"
+            aria-hidden="true"
+            className="breathing-orb relative rounded-full"
             style={{
-              width: phase === 'in' || phase === 'hold' ? 140 : 86,
-              height: phase === 'in' || phase === 'hold' ? 140 : 86,
+              width: expanded ? 196 : 128,
+              height: expanded ? 196 : 128,
               transition: `width ${durationOf(phase)}s ease-in-out, height ${durationOf(phase)}s ease-in-out`,
             }}
           />
         </div>
       </div>
-      <p className="mb-1 font-display text-2xl text-mist-50">
+      <p aria-live="polite" className="mb-6 font-display text-3xl text-mist-50">
         {phase === 'in'
-          ? t('panic.breatheIn')
+          ? `${t('panic.breatheIn')}…`
           : phase === 'hold'
             ? t('panic.hold')
             : phase === 'out'
-              ? t('panic.breatheOut')
+              ? `${t('panic.breatheOut')}…`
               : t('panic.rest')}
-      </p>
-      <p className="mb-4 text-xs text-mist-600">
-        {t(pattern.labelKey)} · {pattern.in}s {t('panic.inWord')}
-        {pattern.hold > 0 ? ` / ${pattern.hold}s ${t('panic.holdWord')}` : ''} /{' '}
-        {pattern.out}s {t('panic.outWord')}
-        {pattern.rest > 0 ? ` / ${pattern.rest}s ${t('panic.restWord')}` : ''} ·{' '}
-        {cycles} {cycles === 1 ? t('panic.breath') : t('panic.breaths')} ·{' '}
-        {t('panic.easyUnforced')}
       </p>
       <button
         onClick={stop}
-        className="min-h-11 rounded-full border border-white/10 px-6 py-2 text-sm text-mist-300 hover:bg-white/5"
+        className="min-h-14 rounded-full border border-night-700/70 px-10 text-base font-medium text-mist-100 hover:bg-night-850"
       >
         {t('panic.stop')}
       </button>
@@ -391,7 +385,7 @@ export default function PanicMode({
               ref={closeButtonRef}
               onClick={onClose}
               aria-label={t('panic.close')}
-              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 text-mist-500 hover:text-mist-100"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-night-700/60 text-mist-500 hover:text-mist-100"
             >
               <IconClose className="h-4 w-4" />
             </button>
@@ -456,7 +450,7 @@ export default function PanicMode({
                     className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium ${
                       groundingMode === id
                         ? 'border-glow-400 bg-glow-500/15 text-glow-300'
-                        : 'border-white/10 text-mist-300'
+                        : 'border-night-700/60 text-mist-300'
                     }`}
                   >
                     {label}

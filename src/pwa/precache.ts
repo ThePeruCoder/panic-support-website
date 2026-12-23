@@ -18,7 +18,10 @@ export const PUBLIC_SHELL = [
   '/',
   '/manifest.webmanifest',
   '/favicon.png',
-  '/favicon.svg',
+  '/logo.png',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/icon-maskable-512.png',
   '/apple-touch-icon.png',
 ] as const;
 

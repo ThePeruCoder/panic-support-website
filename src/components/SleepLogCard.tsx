@@ -9,12 +9,13 @@ import { useCollection } from '../hooks/useCollection';
 import { addItem, updateItem } from '../lib/db';
 import type { MoodLog, SleepLog } from '../types';
 import { Card } from './ui';
+import { useLanguage, type StringKey } from '../i18n/LanguageContext';
 
-const QUALITIES: { id: SleepLog['quality']; label: string }[] = [
-  { id: 'poor', label: 'Poor' },
-  { id: 'okay', label: 'Okay' },
-  { id: 'good', label: 'Good' },
-  { id: 'great', label: 'Great' },
+const QUALITIES: { id: SleepLog['quality']; labelKey: StringKey }[] = [
+  { id: 'poor', labelKey: 'sleep.poor' },
+  { id: 'okay', labelKey: 'sleep.okay' },
+  { id: 'good', labelKey: 'sleep.good' },
+  { id: 'great', labelKey: 'sleep.great' },
 ];
 
 function localDateKey(date = new Date()): string {
@@ -31,6 +32,7 @@ export default function SleepLogCard({
   uid: string | null;
   moods: MoodLog[];
 }) {
+  const { t } = useLanguage();
   const { items: sleepLogs, loading } = useCollection<SleepLog>(uid, 'sleepLogs');
   const [days, setDays] = useState<14 | 30>(14);
   const [hours, setHours] = useState('7');
@@ -55,7 +57,7 @@ export default function SleepLogCard({
     if (!uid || saving) return;
     const parsed = Number(hours);
     if (!Number.isFinite(parsed) || parsed <= 0 || parsed > 24) {
-      setError('Please enter hours between 0 and 24.');
+      setError(t('sleep.hoursError'));
       return;
     }
     setSaving(true);
@@ -76,7 +78,7 @@ export default function SleepLogCard({
       }
       setSaved(true);
     } catch {
-      setError('That could not be saved. Please check your connection and try again.');
+      setError(t('sleep.saveError'));
     } finally {
       setSaving(false);
     }
@@ -117,14 +119,13 @@ export default function SleepLogCard({
 
   return (
     <Card className="mb-4 border-glow-400/20 bg-glow-500/5">
-      <h3 className="mb-1 font-display text-lg text-mist-50">Sleep last night</h3>
+      <h3 className="mb-1 font-display text-lg text-mist-50">{t('sleep.title')}</h3>
       <p className="mb-3 text-xs leading-relaxed text-mist-500">
-        A quick note of hours and quality, kept private under your account.
-        You can edit today's entry any time today.
+{t('sleep.sub')}
       </p>
       <div className="flex flex-wrap items-end gap-3">
         <label className="text-xs text-mist-300">
-          Hours
+          {t('sleep.hours')}
           <input
             type="number"
             inputMode="decimal"
@@ -133,25 +134,25 @@ export default function SleepLogCard({
             step="0.5"
             value={hours}
             onChange={(e) => setHours(e.target.value)}
-            className="mt-1 block w-24 rounded-xl border border-white/10 bg-night-900/60 px-3 py-2 text-sm text-mist-50"
+            className="mt-1 block w-24 rounded-xl border border-night-700/60 bg-night-900/60 px-3 py-2 text-sm text-mist-50"
           />
         </label>
         <div>
-          <span className="text-xs text-mist-300">Quality</span>
-          <div className="mt-1 flex flex-wrap gap-1.5" role="group" aria-label="Sleep quality">
+          <span className="text-xs text-mist-300">{t('sleep.quality')}</span>
+          <div className="mt-1 flex flex-wrap gap-1.5" role="group" aria-label={t('sleep.quality')}>
             {QUALITIES.map((q) => (
               <button
                 key={q.id}
                 type="button"
                 aria-pressed={quality === q.id}
                 onClick={() => setQuality(q.id)}
-                className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
+                className={`min-h-11 rounded-full border px-3.5 text-xs font-medium ${
                   quality === q.id
                     ? 'border-glow-400/60 bg-glow-500/20 text-mist-50'
-                    : 'border-white/10 text-mist-300 hover:border-glow-400/30'
+                    : 'border-night-700/60 text-mist-300 hover:border-glow-400/30'
                 }`}
               >
-                {q.label}
+                {t(q.labelKey)}
               </button>
             ))}
           </div>
@@ -162,11 +163,11 @@ export default function SleepLogCard({
           disabled={saving || !uid}
           className="rounded-full border border-glow-400/35 bg-glow-400/15 px-4 py-2 text-sm font-medium text-glow-300 hover:bg-glow-400/25 disabled:opacity-60"
         >
-          {saving ? 'Saving…' : todayEntry ? 'Update sleep' : 'Log sleep'}
+          {saving ? t('sleep.saving') : todayEntry ? t('sleep.update') : t('sleep.log')}
         </button>
       </div>
       {saved && (
-        <p className="mt-2 text-xs text-glow-300">Noted. Thank you.</p>
+        <p className="mt-2 text-xs text-glow-300">{t('sleep.noted')}</p>
       )}
       {error && (
         <p role="alert" className="mt-2 text-xs leading-relaxed text-rosesoft-300">
@@ -177,11 +178,11 @@ export default function SleepLogCard({
       <div className="mt-4 border-t border-night-700/70 pt-3">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h4 className="text-sm font-medium text-mist-100">
-            Sleep and mood, side by side
+            {t('sleep.sideBySide')}
           </h4>
           <div
             role="group"
-            aria-label="Choose how many days to show"
+            aria-label={t('sleep.daysChoice')}
             className="inline-flex gap-1 rounded-full border border-night-700 bg-night-900/40 p-1"
           >
             {([14, 30] as const).map((n) => (
@@ -190,31 +191,30 @@ export default function SleepLogCard({
                 type="button"
                 aria-pressed={days === n}
                 onClick={() => setDays(n)}
-                className={`rounded-full px-3 py-1 text-xs font-medium ${
+                className={`min-h-11 rounded-full px-3.5 text-xs font-medium ${
                   days === n
                     ? 'bg-glow-400/15 text-glow-300'
                     : 'text-mist-500 hover:text-mist-300'
                 }`}
               >
-                {n} days
+                {t('sleep.days', { n })}
               </button>
             ))}
           </div>
         </div>
         {loading ? (
-          <p className="text-sm text-mist-500">Loading your sleep log…</p>
+          <p className="text-sm text-mist-500">{t('sleep.loading')}</p>
         ) : (
           <div className="max-h-64 overflow-auto rounded-xl border border-night-700/70">
             <table className="w-full border-collapse text-left text-xs">
               <caption className="sr-only">
-                Sleep hours and quality alongside same-day mood check-ins for
-                the last {days} days. Blank sleep means no entry that night.
+{t('sleep.caption', { days })}
               </caption>
               <thead className="sticky top-0 bg-night-900 text-mist-300">
                 <tr>
-                  <th scope="col" className="px-3 py-2 font-medium">Date</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Sleep</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Mood that day</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t('sleep.date')}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t('sleep.sleep')}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t('sleep.moodThatDay')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-night-700/50 text-mist-300">
@@ -240,14 +240,14 @@ export default function SleepLogCard({
                           {row.sleep.hours}h · {row.sleep.quality}
                         </span>
                       ) : (
-                        <span aria-label="No sleep entry">—</span>
+                        <span aria-label={t('sleep.noEntry')}>—</span>
                       )}
                     </td>
                     <td className="px-3 py-2">
                       {row.moodLabels.length > 0 ? (
                         row.moodLabels.join(', ')
                       ) : (
-                        <span aria-label="No mood check-in">—</span>
+                        <span aria-label={t('sleep.noMood')}>—</span>
                       )}
                     </td>
                   </tr>
@@ -257,11 +257,8 @@ export default function SleepLogCard({
           </div>
         )}
         <p className="mt-2 text-[11px] leading-relaxed text-mist-500">
-          This is a descriptive view of your own entries only — it does not
-          show that sleep causes any particular mood.
-          {pairedCount < 14
-            ? ' Keep logging; patterns are easier to notice with more days recorded.'
-            : ''}
+          {t('sleep.note')}
+          {pairedCount < 14 ? t('sleep.noteMore') : ''}
         </p>
       </div>
     </Card>

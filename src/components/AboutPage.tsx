@@ -54,6 +54,7 @@ const CONTRIBUTORS: { name: string; id: string }[] = [
   { name: 'RyZe', id: 'ryzetv7505' },
   { name: 'atom2558', id: 'atom2558' },
   { name: 'Alex Lanção', id: 'lancao2' },
+  { name: 'DeekshithMallesh', id: 'DeekshithMallesh' },
 ];
 
 const copy = {

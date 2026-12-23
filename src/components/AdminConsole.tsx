@@ -379,7 +379,7 @@ export default function AdminConsole({ onExit }: { onExit: () => void }) {
                     type="button"
                     disabled={authBusy}
                     onClick={() => void handleRecheckVerification()}
-                    className="rounded-xl border border-night-700 px-3 py-1.5 text-xs text-mist-200 hover:bg-white/5"
+                    className="rounded-xl border border-night-700 px-3 py-1.5 text-xs text-mist-200 hover:bg-night-850"
                   >
                     Check verification
                   </button>
@@ -521,7 +521,7 @@ export default function AdminConsole({ onExit }: { onExit: () => void }) {
             type="button"
             onClick={() => void fetchAdminData()}
             disabled={loading}
-            className="min-h-10 rounded-full border border-night-700 px-3.5 text-xs font-medium text-mist-200 hover:bg-white/5"
+            className="min-h-10 rounded-full border border-night-700 px-3.5 text-xs font-medium text-mist-200 hover:bg-night-850"
           >
             {loading ? 'Refreshing…' : 'Refresh data'}
           </button>
@@ -953,7 +953,7 @@ export default function AdminConsole({ onExit }: { onExit: () => void }) {
                       <button
                         type="button"
                         onClick={() => void togglePublishNote(item)}
-                        className="rounded-lg px-2.5 py-1 text-xs text-mist-300 hover:bg-white/5"
+                        className="rounded-lg px-2.5 py-1 text-xs text-mist-300 hover:bg-night-850"
                       >
                         {item.published ? 'Hide from users' : 'Publish'}
                       </button>

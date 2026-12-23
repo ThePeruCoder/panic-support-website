@@ -151,7 +151,7 @@ export default function LearningLibrary() {
           <div
             role="group"
             aria-label="Summary language"
-            className="mb-3 flex rounded-full border border-white/10 p-0.5 text-xs font-medium"
+            className="mb-3 flex rounded-full border border-night-700/60 p-0.5 text-xs font-medium"
           >
             <button
               type="button"
@@ -232,7 +232,7 @@ export default function LearningLibrary() {
               className={`flex-1 rounded-2xl border text-sm font-medium py-2.5 ${
                 fav
                   ? 'border-glow-400/50 bg-glow-500/15 text-glow-300'
-                  : 'border-white/10 text-mist-300 hover:bg-white/5'
+                  : 'border-night-700/60 text-mist-300 hover:bg-night-850'
               }`}
             >
               {fav ? '★ Saved' : '☆ Save to favorites'}
@@ -417,7 +417,7 @@ export default function LearningLibrary() {
                 </button>
               </div>
               {fav?.note && (
-                <p className="text-sm text-mist-300 mt-2 p-3 rounded-2xl bg-night-900/60 border border-white/5 whitespace-pre-line wrap-anywhere">
+                <p className="text-sm text-mist-300 mt-2 p-3 rounded-2xl bg-night-900/60 border border-night-700/50 whitespace-pre-line wrap-anywhere">
                   {fav.note}
                 </p>
               )}

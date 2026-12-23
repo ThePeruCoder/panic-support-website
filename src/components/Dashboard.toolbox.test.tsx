@@ -25,7 +25,7 @@ describe('Dashboard toolbox', () => {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, 'en');
   });
 
-  it('keeps the calm space and reach-out cards when tools are pinned', () => {
+  it('keeps the calm-now hero action and reach-out card when tools are pinned', () => {
     localStorage.setItem(TOOLBOX_STORAGE_KEY, JSON.stringify(['practice', 'chat']));
     render(
       <Dashboard
@@ -35,7 +35,7 @@ describe('Dashboard toolbox', () => {
         onEmergency={() => undefined}
       />,
     );
-    expect(screen.getByText('Calm space & games')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /I need calm now/ })).toBeInTheDocument();
     expect(screen.getByText('Reach relative or friend')).toBeInTheDocument();
     const toolbox = within(screen.getByTestId('toolbox'));
     expect(toolbox.getByRole('button', { name: 'Practice & synced audio' })).toBeInTheDocument();
@@ -52,5 +52,25 @@ describe('Dashboard toolbox', () => {
       }),
     );
     expect(onTab).toHaveBeenCalledWith('chat');
+  });
+
+  it('shows a soft progress empty state instead of zero metrics for a new user', () => {
+    render(<Dashboard onTab={() => undefined} onPanic={() => undefined} />);
+    expect(screen.getByText('Your progress will grow here')).toBeInTheDocument();
+    expect(screen.queryByText('Day streak')).toBeNull();
+  });
+
+  it('has one calm-now hero action and one feature grid', () => {
+    render(
+      <Dashboard
+        onTab={() => undefined}
+        onMore={() => undefined}
+        onPanic={() => undefined}
+        onEmergency={() => undefined}
+      />,
+    );
+    expect(screen.getAllByRole('button', { name: /I need calm now/ })).toHaveLength(1);
+    expect(screen.getByRole('heading', { name: 'What do you need?' })).toBeInTheDocument();
+    expect(screen.queryByText('Calm space & games')).toBeNull();
   });
 });

@@ -360,8 +360,11 @@ function Shell() {
       {!onChatScreen && (
         <div className="sticky top-0 z-30 border-b border-night-700/60 bg-night-950/85 backdrop-blur-md lg:hidden">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2">
-            <span className="font-display text-sm font-semibold text-mist-50">
-              Panic Support
+            <span className="flex items-center gap-2">
+              <LogoMark size="sm" />
+              <span className="font-display text-sm font-semibold text-mist-50">
+                Panic Support
+              </span>
             </span>
             <div className="flex items-center gap-2">
               <button

@@ -764,7 +764,7 @@ export default function AIChat({
             type="button"
             onClick={() => setShowRail((v) => !v)}
             aria-pressed={showRail}
-            className="hidden min-h-9 items-center rounded-full border border-white/10 px-3 text-xs font-medium text-mist-500 hover:text-mist-100 lg:inline-flex"
+            className="hidden min-h-11 items-center rounded-full border border-night-700/70 px-3.5 text-xs font-medium text-mist-500 hover:text-mist-100 lg:inline-flex"
           >
             {showRail ? 'Hide support panel' : 'Show support panel'}
           </button>
@@ -772,7 +772,7 @@ export default function AIChat({
             <button
               type="button"
               onClick={clearChat}
-              className="inline-flex min-h-9 items-center rounded-full border border-white/10 px-3 text-xs font-medium text-mist-500 hover:text-mist-100"
+              className="inline-flex min-h-11 items-center rounded-full border border-night-700/70 px-3.5 text-xs font-medium text-mist-500 hover:text-mist-100"
             >
               Clear
             </button>
@@ -787,7 +787,7 @@ export default function AIChat({
         }`}
       >
         {/* Chat Column */}
-        <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-3xl border border-night-700/80 bg-night-900/45 shadow-[0_10px_40px_rgba(0,0,0,0.12)]">
+        <div className="card-surface flex min-h-0 min-w-0 flex-col overflow-hidden rounded-3xl">
           {/* Compact Provider & Model Toolbar */}
           <div className="border-b border-night-700/70 px-3 py-2 sm:px-4">
             <p className="mb-1.5 text-[11px] leading-snug text-mist-500">
@@ -806,7 +806,7 @@ export default function AIChat({
                   type="button"
                   onClick={() => chooseProvider('keyless')}
                   aria-pressed={provider === 'keyless'}
-                  className={`min-h-8 rounded-xl px-3 text-xs font-semibold transition-colors ${
+                  className={`min-h-11 rounded-xl px-3.5 text-xs font-semibold transition-colors ${
                     provider === 'keyless'
                       ? 'bg-glow-400 text-night-950 shadow-sm'
                       : 'text-mist-500 hover:text-mist-100'
@@ -818,7 +818,7 @@ export default function AIChat({
                   type="button"
                   onClick={() => chooseProvider('own-key')}
                   aria-pressed={provider === 'own-key'}
-                  className={`min-h-8 rounded-xl px-3 text-xs font-semibold transition-colors ${
+                  className={`min-h-11 rounded-xl px-3.5 text-xs font-semibold transition-colors ${
                     provider === 'own-key'
                       ? 'bg-glow-400 text-night-950 shadow-sm'
                       : 'text-mist-500 hover:text-mist-100'
@@ -836,7 +836,7 @@ export default function AIChat({
                     type="button"
                     onClick={() => setShowModelInfo((v) => !v)}
                     aria-expanded={showModelInfo}
-                    className="inline-flex min-h-9 items-center rounded-xl border border-night-700 px-2.5 text-[11px] font-medium text-mist-500 hover:text-mist-100"
+                    className="inline-flex min-h-11 items-center rounded-xl border border-night-700 px-3 text-xs font-medium text-mist-500 hover:text-mist-100"
                   >
                     Info
                   </button>
@@ -952,7 +952,7 @@ export default function AIChat({
                               key={s}
                               type="button"
                               onClick={() => applyStarter(s)}
-                              className="rounded-full border border-glow-400/25 bg-glow-500/10 px-3 py-1.5 text-xs font-medium text-glow-300 hover:bg-glow-500/20"
+                              className="min-h-11 rounded-full border border-glow-400/25 bg-glow-500/10 px-3.5 text-xs font-medium text-glow-300 hover:bg-glow-500/20"
                             >
                               {s}
                             </button>
@@ -986,13 +986,13 @@ export default function AIChat({
                   className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[92%] sm:max-w-[85%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed whitespace-pre-line wrap-anywhere ${
+                    className={`max-w-[92%] sm:max-w-[85%] rounded-3xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line wrap-anywhere ${
                       m.role === 'user'
-                        ? 'rounded-br-md border border-glow-400/25 bg-glow-400/15 text-mist-50'
-                        : 'rounded-bl-md border border-night-700/70 bg-night-800/80 text-mist-100'
+                        ? 'rounded-br-lg border border-glow-400/30 bg-glow-500/15 text-mist-50'
+                        : 'rounded-bl-lg border border-night-700/60 bg-night-900/70 text-mist-100'
                     }`}
                   >
-                    <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-wider opacity-70">
+                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-mist-500">
                       {m.role === 'user' ? 'You' : 'Reflection companion'}
                     </p>
                     {/* Trim so leading blank lines from a model reply do
@@ -1057,7 +1057,7 @@ export default function AIChat({
 
             {sending && pendingUserText && (
               <div className="flex justify-end" data-testid="pending-user-message">
-                <div className="max-w-[92%] sm:max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-glow-400/90 px-3.5 py-2 text-sm text-night-950 opacity-80">
+                <div className="max-w-[92%] sm:max-w-[85%] whitespace-pre-wrap rounded-3xl rounded-br-lg bg-glow-400/90 px-4 py-3 text-sm text-night-950 opacity-80">
                   {pendingUserText}
                 </div>
               </div>
@@ -1065,7 +1065,7 @@ export default function AIChat({
 
             {sending && (
               <div className="flex justify-start">
-                <div className="rounded-2xl rounded-bl-md border border-night-700/70 bg-night-800/80 px-4 py-2.5 text-sm text-mist-500">
+                <div className="rounded-3xl rounded-bl-lg border border-night-700/60 bg-night-900/70 px-4 py-3 text-sm text-mist-500">
                   <TypingIndicator />
                   <span className="sr-only">
                     Thinking with {provider === 'keyless' ? activeKeyless.label : ownModel}…
@@ -1116,7 +1116,7 @@ export default function AIChat({
                     key={s}
                     type="button"
                     onClick={() => applyStarter(s)}
-                    className="rounded-full border border-glow-400/25 bg-glow-500/10 px-3 py-1 text-xs text-glow-300"
+                    className="min-h-11 rounded-full border border-glow-400/25 bg-glow-500/10 px-3.5 text-xs text-glow-300"
                   >
                     {s}
                   </button>
@@ -1224,7 +1224,7 @@ export default function AIChat({
                       if (speakReplies) stopSpeaking();
                       setSpeakReplies(!speakReplies);
                     }}
-                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-xs font-medium ${
                       speakReplies
                         ? 'border-glow-400/50 bg-glow-500/20 text-glow-300'
                         : 'border-night-700 text-mist-500 hover:text-mist-100'
@@ -1237,7 +1237,7 @@ export default function AIChat({
                 <button
                   type="button"
                   onClick={() => setShowPrompts((v) => !v)}
-                  className="inline-flex items-center rounded-full border border-night-700 px-2.5 py-1 text-[11px] font-medium text-mist-500 hover:text-mist-100 lg:hidden"
+                  className="inline-flex min-h-11 items-center rounded-full border border-night-700 px-3 text-xs font-medium text-mist-500 hover:text-mist-100 lg:hidden"
                 >
                   Prompts
                 </button>
@@ -1245,7 +1245,7 @@ export default function AIChat({
                   <button
                     type="button"
                     onClick={stopSpeaking}
-                    className="rounded-full border border-rosesoft-300/40 px-2.5 py-1 text-[11px] font-medium text-rosesoft-300"
+                    className="min-h-11 rounded-full border border-rosesoft-300/40 px-3 text-xs font-medium text-rosesoft-300"
                   >
                     Stop audio
                   </button>
@@ -1315,7 +1315,7 @@ export default function AIChat({
                         key={s}
                         type="button"
                         onClick={() => applyStarter(s)}
-                        className="rounded-xl border border-night-700/80 bg-night-950/40 px-3 py-2 text-left text-xs text-mist-300 hover:border-glow-400/40 hover:text-mist-50"
+                        className="min-h-11 rounded-xl border border-night-700/70 bg-night-950/40 px-3 py-2 text-left text-xs leading-relaxed text-mist-300 hover:border-glow-400/40 hover:text-mist-50"
                       >
                         {s}
                       </button>

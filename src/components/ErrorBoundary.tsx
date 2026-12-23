@@ -55,7 +55,7 @@ export default class ErrorBoundary extends Component<Props, State> {
               <summary className="cursor-pointer text-xs text-mist-300 hover:text-mist-100">
                 Error details (development)
               </summary>
-              <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-white/10 bg-white/5 p-3 text-xs text-mist-300">
+              <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-night-700/60 bg-night-850/60 p-3 text-xs text-mist-300">
                 {this.state.error.message}
                 {'\n'}
                 {this.state.error.stack}

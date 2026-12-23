@@ -367,7 +367,7 @@ export default function EpisodeTracker() {
                 key={f}
                 onClick={() => setFilter(f)}
                 aria-pressed={filter === f}
-                className={`min-h-11 rounded-full border px-4 text-xs ${filter === f ? 'border-glow-500/50 bg-glow-500/15 text-glow-300' : 'border-white/10 text-mist-300'}`}
+                className={`min-h-11 rounded-full border px-4 text-xs ${filter === f ? 'border-glow-500/50 bg-glow-500/15 text-glow-300' : 'border-night-700/60 text-mist-300'}`}
               >
                 {f === 'all' ? 'All' : f === 'yes' ? 'Was panic' : f === 'no' ? 'Not panic' : 'Unsure'}
               </button>
@@ -414,7 +414,7 @@ export default function EpisodeTracker() {
                   {e.symptoms.map((s) => (
                     <span
                       key={s}
-                      className="text-[11px] bg-night-900/80 border border-white/5 text-mist-300 rounded-full px-2.5 py-1"
+                      className="text-[11px] bg-night-900/80 border border-night-700/50 text-mist-300 rounded-full px-2.5 py-1"
                     >
                       {s}
                     </span>

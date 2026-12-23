@@ -11,7 +11,7 @@ export function Screen({
   className?: string;
 }) {
   return (
-    <div className={`relative mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8 lg:pt-7 tabbar-pad ${className}`}>
+    <div className={`relative mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8 lg:pt-8 tabbar-pad ${className}`}>
       {children}
     </div>
   );
@@ -31,20 +31,20 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <header className={`mb-6 rise-in ${className}`}>
+    <header className={`mb-8 rise-in ${className}`}>
       {kicker && (
-        <p className="text-[11px] uppercase tracking-[0.2em] text-glow-400 mb-1.5 font-medium">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-glow-400 mb-2">
           {kicker}
         </p>
       )}
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <h1 className="font-display text-[1.7rem] sm:text-[2rem] leading-[1.15] text-mist-50 font-medium">
+        <h1 className="font-display text-[1.75rem] sm:text-[2.125rem] leading-[1.12] text-mist-50 font-medium">
           {title}
         </h1>
         {action}
       </div>
       {sub && (
-        <p className="text-sm text-mist-500 mt-2 leading-relaxed max-w-[56ch]">
+        <p className="text-sm text-mist-500 mt-2.5 leading-relaxed max-w-[56ch]">
           {sub}
         </p>
       )}
@@ -61,7 +61,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-3xl bg-night-800/45 border border-white/5 p-5 shadow-[0_10px_40px_rgba(0,0,0,0.18)] ${className}`}
+      className={`card-surface rounded-3xl p-5 ${className}`}
     >
       {children}
     </div>
@@ -76,9 +76,9 @@ export function SectionTitle({
   sub?: string;
 }) {
   return (
-    <div className="mb-4">
-      <h2 className="font-display text-xl font-medium text-mist-50">{children}</h2>
-      {sub && <p className="text-sm text-mist-500 mt-1 leading-relaxed">{sub}</p>}
+    <div className="mb-5">
+      <h2 className="font-display text-xl font-medium leading-snug text-mist-50">{children}</h2>
+      {sub && <p className="text-sm text-mist-500 mt-1.5 leading-relaxed max-w-[56ch]">{sub}</p>}
     </div>
   );
 }
@@ -101,7 +101,7 @@ export function PrimaryButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`rounded-2xl bg-glow-400 disabled:opacity-45 disabled:cursor-not-allowed text-night-950 font-semibold px-4 py-3.5 w-full hover:bg-glow-300 active:scale-[0.99] transition-transform ${className}`}
+      className={`min-h-12 rounded-full bg-glow-400 disabled:opacity-45 disabled:cursor-not-allowed text-night-950 font-semibold px-5 py-3 w-full hover:bg-glow-300 active:scale-[0.99] transition-transform ${className}`}
     >
       {children}
     </button>
@@ -125,10 +125,10 @@ export function GhostButton({
     <button
       onClick={onClick}
       disabled={disabled}
-      className={`rounded-2xl border px-4 py-2.5 text-sm font-medium w-full active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45 ${
+      className={`min-h-11 rounded-full border px-4 py-2.5 text-sm font-medium w-full active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45 ${
         danger
           ? 'border-rosesoft-300/30 text-rosesoft-300 hover:bg-rosesoft-300/10'
-          : 'border-white/10 text-mist-300 hover:bg-white/5 hover:text-mist-100'
+          : 'border-night-700/70 text-mist-300 hover:bg-night-850 hover:text-mist-100'
       } ${className}`}
     >
       {children}
@@ -182,7 +182,7 @@ export function Chip({
       className={`inline-flex min-h-11 items-center justify-center rounded-full px-4 py-2 text-sm font-medium border whitespace-nowrap ${
         active
           ? 'bg-glow-400/15 border-glow-400/40 text-glow-300'
-          : 'bg-night-900/40 border-white/10 text-mist-500 hover:text-mist-300 hover:border-white/20'
+          : 'bg-night-900/40 border-night-700/70 text-mist-500 hover:text-mist-300 hover:border-night-600'
       }`}
     >
       {children}
@@ -293,7 +293,7 @@ export function Spinner({
 
 export function SkeletonCard({ lines = 3 }: { lines?: number }) {
   return (
-    <div aria-hidden="true" className="rounded-3xl bg-night-800/45 p-5 space-y-3">
+    <div aria-hidden="true" className="card-surface rounded-3xl p-5 space-y-3">
       <div className="h-4 bg-night-700/80 rounded-full w-2/3 animate-pulse" />
       {Array.from({ length: lines }).map((_, i) => (
         <div key={i} className="h-3 bg-night-700/60 rounded-full animate-pulse" />
@@ -303,16 +303,16 @@ export function SkeletonCard({ lines = 3 }: { lines?: number }) {
 }
 
 export function LogoMark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
-  const box = size === 'lg' ? 'w-16 h-16' : size === 'sm' ? 'w-9 h-9' : 'w-12 h-12';
-  const ring = size === 'lg' ? 'w-9 h-9' : size === 'sm' ? 'w-5 h-5' : 'w-7 h-7';
+  const box = size === 'lg' ? 'h-16 w-16' : size === 'sm' ? 'h-9 w-9' : 'h-12 w-12';
   return (
-    <div
-      className={`${box} rounded-full bg-glow-500/10 border border-glow-400/25 grid place-items-center`}
-    >
-      <div
-        className={`${ring} rounded-full border-2 border-glow-400/70 breathe-ring`}
-      />
-    </div>
+    <img
+      src="/logo.png"
+      alt=""
+      aria-hidden="true"
+      className={`${box} shrink-0 object-contain`}
+      width={size === 'lg' ? 64 : size === 'sm' ? 36 : 48}
+      height={size === 'lg' ? 64 : size === 'sm' ? 36 : 48}
+    />
   );
 }
 
@@ -331,7 +331,7 @@ export function confirmDialog(message: string, confirmLabel = 'Delete'): Promise
     box.setAttribute('role', 'alertdialog');
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-label', message);
-    box.className = 'w-full max-w-sm rounded-3xl border border-white/10 bg-night-800 p-5 shadow-xl';
+    box.className = 'card-surface w-full max-w-sm rounded-3xl p-5';
     const text = document.createElement('p');
     text.className = 'text-sm leading-relaxed text-mist-100';
     text.textContent = message;
@@ -340,7 +340,7 @@ export function confirmDialog(message: string, confirmLabel = 'Delete'): Promise
     const cancel = document.createElement('button');
     cancel.type = 'button';
     cancel.textContent = 'Cancel';
-    cancel.className = 'flex-1 min-h-11 rounded-2xl border border-white/10 px-4 text-sm font-medium text-mist-100';
+    cancel.className = 'flex-1 min-h-11 rounded-2xl border border-night-700/70 px-4 text-sm font-medium text-mist-100';
     const confirm = document.createElement('button');
     confirm.type = 'button';
     confirm.textContent = confirmLabel;

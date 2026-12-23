@@ -203,7 +203,7 @@ function SyncedMeditationCard({
                 className={`block w-full rounded-xl border-l-2 px-3 py-2 text-left text-xs leading-relaxed transition-colors ${
                   isActive
                     ? 'border-glow-400 bg-glow-500/15 font-medium text-mist-50'
-                    : 'border-transparent text-mist-500 hover:bg-white/5 hover:text-mist-100'
+                    : 'border-transparent text-mist-500 hover:bg-night-850 hover:text-mist-100'
                 }`}
               >
                 <span className="mr-2 font-mono text-[10px] text-glow-300/80">
@@ -229,7 +229,7 @@ function SyncedMeditationCard({
             {history.map(([date, count]) => (
               <span
                 key={date}
-                className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-mist-300"
+                className="rounded-full border border-night-700/60 px-2.5 py-1 text-[11px] text-mist-300"
               >
                 {new Date(`${date}T12:00:00`).toLocaleDateString(undefined, {
                   month: 'short',
@@ -318,7 +318,7 @@ export function Timer({
   const pct = Math.round((left / total) * 100);
 
   return (
-    <div className="mt-4 rounded-2xl border border-white/5 bg-night-950/50 p-3.5">
+    <div className="mt-4 rounded-2xl border border-night-700/50 bg-night-950/50 p-3.5">
       <div className="mb-2 flex items-center justify-between">
         <span className="font-mono text-2xl text-glow-300">
           {mm}:{ss}
@@ -343,14 +343,14 @@ export function Timer({
         ) : (
           <button
             onClick={pause}
-            className="flex-1 rounded-xl border border-white/10 py-2 text-sm font-medium text-mist-300"
+            className="flex-1 rounded-xl border border-night-700/60 py-2 text-sm font-medium text-mist-300"
           >
             Pause
           </button>
         )}
         <button
           onClick={reset}
-          className="rounded-xl border border-white/10 px-4 py-2 text-sm text-mist-500"
+          className="rounded-xl border border-night-700/60 px-4 py-2 text-sm text-mist-500"
         >
           Reset
         </button>
@@ -450,7 +450,7 @@ function TechniqueCard({
           <h3 className="font-semibold text-mist-100">{t.name}</h3>
           <p className="mt-1 text-sm leading-relaxed text-mist-500">{t.short}</p>
         </div>
-        <span className="whitespace-nowrap rounded-full border border-white/5 bg-night-900/80 px-2.5 py-1 text-[11px] text-mist-500">
+        <span className="whitespace-nowrap rounded-full border border-night-700/50 bg-night-900/80 px-2.5 py-1 text-[11px] text-mist-500">
           {t.category}
         </span>
       </div>
@@ -514,7 +514,7 @@ function TechniqueCard({
       )}
 
       {history.length > 0 && (
-        <div className="mt-3 rounded-2xl border border-white/5 bg-night-950/40 p-3">
+        <div className="mt-3 rounded-2xl border border-night-700/50 bg-night-950/40 p-3">
           <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wide text-mist-500">
             Recent practice days
           </p>
@@ -522,7 +522,7 @@ function TechniqueCard({
             {history.map(([date, count]) => (
               <li
                 key={date}
-                className="rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] text-mist-300"
+                className="rounded-full border border-night-700/60 px-2.5 py-0.5 text-[11px] text-mist-300"
               >
                 {new Date(`${date}T12:00:00`).toLocaleDateString(undefined, {
                   month: 'short',
@@ -605,15 +605,15 @@ function ExposureHierarchy({ uid }: { uid: string | null }) {
               const r = ratings[step.id] ?? { before: step.fear, after: step.fear };
               const last = step.attempts?.[step.attempts.length - 1];
               return (
-                <li key={step.id} className="rounded-2xl border border-white/5 bg-night-900/50 p-3.5">
+                <li key={step.id} className="rounded-2xl border border-night-700/50 bg-night-900/50 p-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-sm font-medium text-mist-100">
                       {i + 1}. {step.title} <span className="text-mist-500">· expected fear {step.fear}/10</span>
                     </p>
                     <div className="flex gap-1">
-                      <button type="button" aria-label={`Move ${step.title} up`} disabled={i === 0} onClick={() => void move(i, -1)} className="min-h-9 rounded-full border border-white/10 px-2.5 text-xs text-mist-300 disabled:opacity-40">↑</button>
-                      <button type="button" aria-label={`Move ${step.title} down`} disabled={i === steps.length - 1} onClick={() => void move(i, 1)} className="min-h-9 rounded-full border border-white/10 px-2.5 text-xs text-mist-300 disabled:opacity-40">↓</button>
-                      <button type="button" onClick={() => void remove(step)} className="min-h-9 rounded-full border border-white/10 px-2.5 text-xs text-rosesoft-300">Delete</button>
+                      <button type="button" aria-label={`Move ${step.title} up`} disabled={i === 0} onClick={() => void move(i, -1)} className="min-h-9 rounded-full border border-night-700/60 px-2.5 text-xs text-mist-300 disabled:opacity-40">↑</button>
+                      <button type="button" aria-label={`Move ${step.title} down`} disabled={i === steps.length - 1} onClick={() => void move(i, 1)} className="min-h-9 rounded-full border border-night-700/60 px-2.5 text-xs text-mist-300 disabled:opacity-40">↓</button>
+                      <button type="button" onClick={() => void remove(step)} className="min-h-9 rounded-full border border-night-700/60 px-2.5 text-xs text-rosesoft-300">Delete</button>
                     </div>
                   </div>
                   {last && (
@@ -820,7 +820,7 @@ export default function PracticeStudio() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search techniques and meditations…"
-            className="w-full rounded-2xl border border-white/10 bg-night-900/70 !py-3 pl-10 pr-4 text-sm text-mist-100 placeholder:text-mist-600 focus:border-glow-400/40"
+            className="w-full rounded-2xl border border-night-700/60 bg-night-900/70 !py-3 pl-10 pr-4 text-sm text-mist-100 placeholder:text-mist-600 focus:border-glow-400/40"
           />
           <IconSearch className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-mist-500" />
         </label>

@@ -423,7 +423,7 @@ export default function CalmGames({ compact = false }: { compact?: boolean }) {
           type="button"
           aria-pressed={soundOn}
           onClick={() => setSoundOn((s) => !s)}
-          className={`min-h-10 rounded-full border px-3 text-xs font-semibold transition-colors ${
+          className={`min-h-11 rounded-full border px-3 text-xs font-semibold transition-colors ${
             soundOn
               ? 'border-glow-400 bg-glow-500/20 text-glow-300'
               : 'border-night-700 text-mist-500 hover:text-mist-100'
@@ -579,7 +579,7 @@ export default function CalmGames({ compact = false }: { compact?: boolean }) {
                   setPhaseSecondsLeft(m.in);
                 }}
                 aria-pressed={breathModeId === m.id}
-                className={`min-h-10 rounded-full border px-3 text-xs font-semibold ${
+                className={`min-h-11 rounded-full border px-3 text-xs font-semibold ${
                   breathModeId === m.id
                     ? 'border-glow-400 bg-glow-500/20 text-glow-300'
                     : 'border-night-700 text-mist-500 hover:text-mist-100'
@@ -653,7 +653,7 @@ export default function CalmGames({ compact = false }: { compact?: boolean }) {
                   ? `width ${activeBreath[breathPhase] || 1}s ease-in-out, height ${activeBreath[breathPhase] || 1}s ease-in-out`
                   : 'width 2.8s ease-out, height 3.5s ease-in-out',
               }}
-              className="grid touch-none select-none place-items-center rounded-full border-2 border-glow-400/70 bg-glow-500/25 text-xs font-semibold text-mist-50 shadow-[0_0_40px_rgba(63,118,89,0.25)]"
+              className="grid touch-none select-none place-items-center rounded-full border-2 border-glow-400/70 bg-glow-500/25 text-xs font-semibold text-mist-50 shadow-[0_8px_24px_rgba(36,56,43,0.12)]"
             >
               {breathAuto
                 ? breathPhase === 'in'
@@ -705,7 +705,7 @@ export default function CalmGames({ compact = false }: { compact?: boolean }) {
                 type="button"
                 aria-pressed={pairCount === 4}
                 onClick={() => resetMatch(4)}
-                className={`min-h-9 rounded-full border px-3 text-xs font-medium ${
+                className={`min-h-11 rounded-full border px-3 text-xs font-medium ${
                   pairCount === 4
                     ? 'border-glow-400 bg-glow-500/20 text-glow-300'
                     : 'border-night-700 text-mist-500'
@@ -717,7 +717,7 @@ export default function CalmGames({ compact = false }: { compact?: boolean }) {
                 type="button"
                 aria-pressed={pairCount === 6}
                 onClick={() => resetMatch(6)}
-                className={`min-h-9 rounded-full border px-3 text-xs font-medium ${
+                className={`min-h-11 rounded-full border px-3 text-xs font-medium ${
                   pairCount === 6
                     ? 'border-glow-400 bg-glow-500/20 text-glow-300'
                     : 'border-night-700 text-mist-500'
@@ -728,7 +728,7 @@ export default function CalmGames({ compact = false }: { compact?: boolean }) {
               <button
                 type="button"
                 onClick={() => resetMatch(pairCount)}
-                className="min-h-9 rounded-full border border-night-700 px-3 text-xs font-medium text-glow-300"
+                className="min-h-11 rounded-full border border-night-700 px-3 text-xs font-medium text-glow-300"
               >
                 Shuffle
               </button>
@@ -789,7 +789,7 @@ export default function CalmGames({ compact = false }: { compact?: boolean }) {
             <button
               type="button"
               onClick={() => setGridActive(Array(16).fill(false))}
-              className="min-h-9 rounded-full border border-night-700 px-3 text-xs font-medium text-glow-300"
+              className="min-h-11 rounded-full border border-night-700 px-3 text-xs font-medium text-glow-300"
             >
               Clear board
             </button>
@@ -806,7 +806,7 @@ export default function CalmGames({ compact = false }: { compact?: boolean }) {
                   aria-label={`Zen tile ${idx + 1}${on ? ' lit' : ''}`}
                   className={`aspect-square min-h-14 rounded-2xl border-2 transition-all duration-200 active:scale-90 ${
                     on
-                      ? 'border-glow-400 bg-glow-500/35 shadow-[0_0_20px_rgba(63,118,89,0.28)]'
+                      ? 'border-glow-400 bg-glow-500/35 shadow-[0_6px_18px_rgba(36,56,43,0.14)]'
                       : echoing
                         ? 'border-softblue-300/60 bg-softblue-300/20 scale-[1.03]'
                         : 'border-night-700 bg-night-950/60 hover:border-glow-400/40'

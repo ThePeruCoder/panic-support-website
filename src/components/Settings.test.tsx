@@ -14,8 +14,9 @@ vi.mock('../context/AuthContext', () => ({
 }));
 
 vi.mock('../context/AppearanceContext', () => ({
+  THEMES: ['day', 'ocean', 'sage', 'lavender', 'rose', 'read', 'night', 'midnight'],
   useAppearance: () => ({
-    theme: 'warm',
+    theme: 'day',
     fontSize: 'normal',
     setTheme: vi.fn(),
     setFontSize: vi.fn(),

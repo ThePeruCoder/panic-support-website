@@ -265,7 +265,7 @@ export function EmergencyNotification({
             type="button"
             onClick={onClose}
             aria-label="Close support outreach"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-night-700 text-mist-300 hover:bg-white/5 hover:text-mist-100"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-night-700 text-mist-300 hover:bg-night-850 hover:text-mist-100"
           >
             <IconClose className="h-5 w-5" />
           </button>

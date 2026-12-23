@@ -4,7 +4,8 @@
  */
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { useAppearance } from '../context/AppearanceContext';
+import { THEMES, useAppearance, type Theme } from '../context/AppearanceContext';
+import { useLanguage, type StringKey } from '../i18n/LanguageContext';
 import {
   exportUserData,
   getUserDoc,
@@ -77,9 +78,21 @@ const MODEL_STORAGE = 'psw_openrouter_model';
 const emergencyContactsStorageKey = (uid: string | null) =>
   `psw_emergency_contacts_${uid ?? 'guest'}`;
 
+const THEME_SWATCH: Record<Theme, { bg: string; accent: string; labelKey: StringKey }> = {
+  day: { bg: '#f7f8f4', accent: '#3f7659', labelKey: 'theme.day' },
+  ocean: { bg: '#eef5f5', accent: '#257a72', labelKey: 'theme.ocean' },
+  sage: { bg: '#f2f6ee', accent: '#4a7a41', labelKey: 'theme.sage' },
+  lavender: { bg: '#f4f1f9', accent: '#6f5aa3', labelKey: 'theme.lavender' },
+  rose: { bg: '#faf2f1', accent: '#a05260', labelKey: 'theme.rose' },
+  read: { bg: '#f4efe2', accent: '#526a46', labelKey: 'theme.read' },
+  night: { bg: '#101713', accent: '#8bc39e', labelKey: 'theme.night' },
+  midnight: { bg: '#0c1424', accent: '#7fb0dd', labelKey: 'theme.midnight' },
+};
+
 export default function Settings() {
   const { user, logOut, updateNickname, deleteAccount } = useAuth();
   const { theme, fontSize, setTheme, setFontSize } = useAppearance();
+  const { t } = useLanguage();
   const uid = user?.uid ?? null;
   const { enabled: syncedSettings, error: syncError } = useSyncedSettings(uid);
 
@@ -819,8 +832,8 @@ export default function Settings() {
         sub="Appearance, AI chat options, trusted relatives/friends, safety plan, and private data controls."
       />
 
-      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
-        <div className="space-y-4">
+      <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
+        <div className="space-y-5">
           {/* Appearance */}
           <Card>
             <h3 className="mb-1 font-display text-lg text-mist-50">
@@ -829,43 +842,41 @@ export default function Settings() {
             <p className="mb-4 text-sm leading-relaxed text-mist-500">
               These preferences apply throughout the app and stay saved on this device.
             </p>
-            <fieldset className="mb-4">
-              <legend className="mb-1.5 text-sm font-medium text-mist-300">Theme</legend>
-              <div className="flex flex-col gap-2">
-                {(['day', 'night', 'read'] as const).map((t) => (
-                  <button
-                    key={t}
-                    onClick={() => setTheme(t)}
-                    aria-pressed={theme === t}
-                    className={`flex items-center gap-3 rounded-xl p-3 text-left transition-all ${
-                      theme === t
-                        ? 'border-2 border-glow-300 bg-gradient-to-r from-glow-400/20 to-glow-500/5 shadow-[0_0_0_2px_rgba(151,190,144,0.08)]'
-                        : 'border border-white/10 bg-night-950/60 hover:border-glow-400/30 hover:bg-night-900/80'
-                    }`}
-                  >
-                    <span
-                      className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border ${
-                        t === 'day'
-                          ? 'border-amber-200 bg-amber-100 text-amber-700'
-                          : t === 'read'
-                            ? 'border-orange-200 bg-orange-100 text-orange-800'
-                            : 'border-slate-600 bg-slate-800 text-slate-100'
+            <fieldset className="mb-5">
+              <legend className="mb-2 text-sm font-medium text-mist-300">{t('theme.legend')}</legend>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {THEMES.map((option) => {
+                  const swatch = THEME_SWATCH[option];
+                  const selected = theme === option;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setTheme(option)}
+                      aria-pressed={selected}
+                      className={`flex min-h-14 items-center gap-3 rounded-2xl p-3 text-left transition-colors ${
+                        selected
+                          ? 'border-2 border-glow-400 bg-glow-500/12'
+                          : 'border border-night-700/70 bg-night-950/50 hover:border-glow-400/40 hover:bg-night-900/70'
                       }`}
                     >
-                      <span aria-hidden="true">
-                        {t === 'day' ? '☀' : t === 'night' ? '☾' : '▤'}
+                      <span
+                        aria-hidden="true"
+                        className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-night-700/60"
+                        style={{ background: swatch.bg }}
+                      >
+                        <span
+                          className="h-5 w-5 rounded-full border-2"
+                          style={{ borderColor: swatch.accent, background: `${swatch.accent}33` }}
+                        />
                       </span>
-                    </span>
-                    <span className="flex-1 text-sm font-medium text-mist-100">
-                      {t === 'day'
-                        ? 'Day — light and fresh'
-                        : t === 'night'
-                          ? 'Night — low-light colors'
-                          : 'Read — warm paper tones'}
-                    </span>
-                    {theme === t && <IconCheck className="h-4 w-4 text-glow-300" />}
-                  </button>
-                ))}
+                      <span className="flex-1 text-sm font-medium leading-snug text-mist-100">
+                        {t(swatch.labelKey)}
+                      </span>
+                      {selected && <IconCheck className="h-4 w-4 shrink-0 text-glow-300" />}
+                    </button>
+                  );
+                })}
               </div>
             </fieldset>
             <fieldset>
@@ -882,7 +893,7 @@ export default function Settings() {
                     className={`flex items-center gap-3 rounded-xl p-3 text-left transition-all ${
                       fontSize === f
                         ? 'border-2 border-glow-300 bg-gradient-to-r from-glow-400/20 to-glow-500/5 shadow-[0_0_0_2px_rgba(151,190,144,0.08)]'
-                        : 'border border-white/10 bg-night-950/60 hover:border-glow-400/30 hover:bg-night-900/80'
+                        : 'border border-night-700/60 bg-night-950/60 hover:border-glow-400/30 hover:bg-night-900/80'
                     }`}
                   >
                     <span className="w-16 text-xs text-mist-500">
@@ -940,7 +951,7 @@ export default function Settings() {
                 aria-label="Daily check-in reminder"
                 onClick={() => void toggleReminder(!reminder.enabled)}
                 className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border transition-colors ${
-                  reminder.enabled ? 'border-glow-400 bg-glow-400' : 'border-white/10 bg-night-700'
+                  reminder.enabled ? 'border-glow-400 bg-glow-400' : 'border-night-700/60 bg-night-700'
                 }`}
               >
                 <span
@@ -986,7 +997,7 @@ export default function Settings() {
                   className={`rounded-2xl border p-3 text-left ${
                     chatProvider === option.id
                       ? 'border-glow-400/50 bg-glow-500/15'
-                      : 'border-white/10 hover:bg-white/5'
+                      : 'border-night-700/60 hover:bg-night-850'
                   }`}
                 >
                   <span className="block text-sm font-semibold text-mist-50">
@@ -1065,7 +1076,7 @@ export default function Settings() {
                 <button
                   type="button"
                   onClick={() => void saveModel()}
-                  className="shrink-0 rounded-2xl border border-white/10 px-4 text-sm text-mist-300 hover:bg-white/5"
+                  className="shrink-0 rounded-2xl border border-night-700/60 px-4 text-sm text-mist-300 hover:bg-night-850"
                 >
                   Save
                 </button>
@@ -1077,7 +1088,7 @@ export default function Settings() {
               )}
             </Field>
 
-            <div className="mt-4 rounded-2xl border border-white/5 p-3.5">
+            <div className="mt-4 rounded-2xl border border-night-700/50 p-3.5">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-medium text-mist-100">Sync key across devices</p>
@@ -1088,7 +1099,7 @@ export default function Settings() {
                 <button
                   onClick={() => toggleSync(!sync)}
                   className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border transition-colors ${
-                    sync ? 'border-glow-400 bg-glow-400' : 'border-white/10 bg-night-700'
+                    sync ? 'border-glow-400 bg-glow-400' : 'border-night-700/60 bg-night-700'
                   }`}
                   aria-pressed={sync}
                   aria-label="Sync AI chat settings across devices"
@@ -1143,7 +1154,7 @@ export default function Settings() {
           </Card>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-5">
           {/* Trusted Relatives & Friends */}
           <Card>
             <h3 className="mb-1 font-display text-lg text-mist-50">
