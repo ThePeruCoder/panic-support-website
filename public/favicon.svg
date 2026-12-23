@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Bold, high-contrast breath mark: dark rounded square, light circle, dark wave -->
-  <rect width="64" height="64" rx="14" fill="#101713"/>
-  <circle cx="32" cy="32" r="17" fill="#8bc39e"/>
-  <path d="M 21 32 Q 26.5 25 32 32 T 43 32" fill="none" stroke="#101713" stroke-width="4" stroke-linecap="round"/>
-</svg>
