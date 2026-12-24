@@ -20,3 +20,24 @@ export function downloadCsv(checkins: DailyCheckin[], filename = 'panic-support-
   const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
   URL.revokeObjectURL(url);
 }
+
+import type { AllReportData } from './allData';
+/** Full CSV: check-ins plus notes/episodes/sleep/mood/drama sections. */
+export function allDataToCsv(checkins: DailyCheckin[], extra: AllReportData): string {
+  const parts = ['# checkins', checkinsToCsv(checkins), '', '# notes', 'date,kind,feelings,intensity,text',
+    ...extra.notes.map((n) => [n.date, n.kind, (n.feelings ?? []).join('; '), n.intensity ?? '', n.text].map(esc).join(',')),
+    '', '# tracker_episodes', 'date,intensity,symptoms,context,afterwards,classification,minutes_to_normal',
+    ...extra.trackerEpisodes.map((e) => [e.date, e.intensity, e.symptoms.join('; '), e.context, e.afterwards, e.classification, e.minutesToNormal ?? ''].map(esc).join(',')),
+    '', '# sleep_logs', 'date,hours,quality',
+    ...extra.sleepLogs.map((s) => [s.date, s.hours, s.quality].map(esc).join(',')),
+    '', '# mood_logs', 'date,mood',
+    ...extra.moodLogs.map((m) => [m.date, m.mood].map(esc).join(',')),
+    '', '# drama_practice', 'date,entered_as,path,exited,trigger',
+    ...extra.drama.map((x) => [x.date, x.enteredAs, x.path.join(' > '), x.exited, x.trigger].map(esc).join(','))];
+  return parts.join('\n');
+}
+export function downloadAllCsv(checkins: DailyCheckin[], extra: AllReportData, filename = 'panic-support-report.csv') {
+  const url = URL.createObjectURL(new Blob(['\ufeff' + allDataToCsv(checkins, extra)], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}

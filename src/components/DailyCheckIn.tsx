@@ -33,7 +33,10 @@ import {
 import { CheckInTable, EgogramChart, TimeStackedBars } from './CheckInCharts';
 import { ReportView } from '../report/ReportView';
 import { toReportCheckins } from '../report/adapter';
-import { downloadCsv } from '../report/csv';
+import { downloadAllCsv } from '../report/csv';
+import { buildAllData, hasAnyData } from '../report/allData';
+import { loadReflections } from '../lib/dramaTriangle';
+import type { Episode, FaithNote, MoodLog, Reflection, SleepLog, ThoughtRecord } from '../types';
 import type { ReportPeriod } from '../report/types';
 import { Card, PageHeader, PrimaryButton, Screen, SectionTitle } from './ui';
 
@@ -73,6 +76,14 @@ export default function DailyCheckIn() {
   const lang: Lang = language === 'bn' ? 'bn' : 'en';
   const uid = user?.uid ?? null;
   const { items: cloudItems } = useCollection<CheckIn>(uid, 'dailyCheckins');
+  // All existing user data for the report (account-scoped via uid collections).
+  const { items: thoughtRecords } = useCollection<ThoughtRecord>(uid, 'thoughtRecords');
+  const { items: trackerEpisodes } = useCollection<Episode>(uid, 'episodes');
+  const { items: sleepLogs } = useCollection<SleepLog>(uid, 'sleepLogs');
+  const { items: moodLogs } = useCollection<MoodLog>(uid, 'moodLogs');
+  const { items: faithNotes } = useCollection<FaithNote>(uid, 'faithNotes');
+  const { items: reflections } = useCollection<Reflection>(uid, 'reflections');
+  const [dramaTick, setDramaTick] = useState(0);
   const [localItems, setLocalItems] = useState<CheckIn[]>(() => loadLocal(uid));
   const today = localDateKey();
   const [date, setDate] = useState(today);
@@ -88,6 +99,7 @@ export default function DailyCheckIn() {
   const [savedMsg, setSavedMsg] = useState('');
   const [showHelp, setShowHelp] = useState<string | null>(null);
   const [period, setPeriod] = useState<ReportPeriod>('week');
+  useEffect(() => { setDramaTick((x) => x + 1); }, [uid, tab]);
 
   const checkins = useMemo(() => {
     const byDate = new Map<string, CheckIn>();
@@ -98,6 +110,13 @@ export default function DailyCheckIn() {
     });
     return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
   }, [localItems, cloudItems]);
+
+  const extraData = useMemo(() => buildAllData({
+    thoughtRecords, episodes: trackerEpisodes, sleepLogs, moodLogs, faithNotes, reflections,
+    drama: loadReflections(undefined, uid),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [thoughtRecords, trackerEpisodes, sleepLogs, moodLogs, faithNotes, reflections, uid, dramaTick]);
+  const hasReportData = checkins.length > 0 || hasAnyData(extraData);
 
   useEffect(() => {
     const existing = checkins.find((c) => c.date === date);
@@ -337,19 +356,19 @@ export default function DailyCheckIn() {
                 {label}
               </button>
             ))}
-            <button type="button" disabled={!checkins.length}
-              onClick={() => downloadCsv(toReportCheckins(checkins))}
+            <button type="button" disabled={!hasReportData}
+              onClick={() => downloadAllCsv(toReportCheckins(checkins), extraData)}
               className="ml-auto rounded-full bg-night-800 px-4 py-2 text-sm font-semibold text-mist-300 disabled:opacity-40">
               {L(lang, 'Download CSV', 'CSV ডাউনলোড')}
             </button>
           </div>
-          {checkins.length ? (
-            <ReportView checkins={toReportCheckins(checkins)} period={period} lang={lang} />
+          {hasReportData ? (
+            <ReportView checkins={toReportCheckins(checkins)} period={period} lang={lang} extra={extraData} />
           ) : (
             <Card>
               <p className="text-sm leading-relaxed text-mist-500">
-                {L(lang, 'No check-ins yet, so there is nothing honest to report. Do your first 2-minute check-in and your report will grow from real saved days — we never fill it with sample data.',
-                  'এখনো চেক-ইন নেই, তাই সত্যি করে প্রতিবেদন দেওয়ার কিছু নেই। প্রথম ২ মিনিটের চেক-ইন করুন, প্রতিবেদন প্রকৃত সংরক্ষিত দিন থেকেই গড়ে উঠবে — আমরা কখনো নমুনা তথ্য ভরি না।')}
+                {L(lang, 'No saved data yet, so there is nothing honest to report. Your report uses check-ins, CBT and quick notes, episodes, sleep and mood logs — add any of those and it will grow from real data. We never fill it with sample data.',
+                  'এখনো সংরক্ষিত তথ্য নেই, তাই সত্যি করে প্রতিবেদন দেওয়ার কিছু নেই। প্রতিবেদনে চেক-ইন, CBT ও quick নোট, এপিসোড, ঘুম ও মেজাজের লগ — সবই ব্যবহার হয়। আমরা কখনো নমুনা তথ্য ভরি না।')}
               </p>
               <button type="button" onClick={() => setTab('checkin')}
                 className="mt-3 rounded-full bg-glow-500/25 px-4 py-2 text-sm font-semibold text-glow-300">
