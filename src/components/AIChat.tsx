@@ -43,6 +43,12 @@ import {
   runKeylessAutoRoute,
 } from '../lib/keylessAutoRoute';
 import { generateLocalCbtReply } from '../lib/localCbtCoach';
+import {
+  decideScrollAction,
+  isNearBottom,
+  prefersReducedMotion,
+  scrollContainerToBottom,
+} from '../lib/chatScroll';
 import { speakInSentences } from '../lib/speech';
 import {
   CHAT_SEND_RULE,
@@ -273,7 +279,13 @@ export default function AIChat({
   const [speakReplies, setSpeakReplies] = useState(false);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
 
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const transcriptRef = useRef<HTMLDivElement>(null);
+  // Whether the reader is following the bottom of the transcript. Only
+  // then do new replies auto-scroll; scrolled-up readers get a pill.
+  const stickToBottomRef = useRef(true);
+  const [showNewMessagePill, setShowNewMessagePill] = useState(false);
+  const prevMessageCountRef = useRef(0);
+  const didInitialScrollRef = useRef(false);
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const voiceBaseRef = useRef('');
@@ -351,9 +363,59 @@ export default function AIChat({
     [messages],
   );
 
+  // Transcript scrolling: only the container scrolls (never the page —
+  // scrollIntoView scrolls every ancestor and yanks the page up on
+  // mobile with the keyboard open). Own message always comes into view;
+  // a reply follows only if the reader was near the bottom, otherwise a
+  // "new message" pill appears instead of forcing them down.
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages.length, sending]);
+    const el = transcriptRef.current;
+    if (!el) return;
+    const count = sortedMessages.length;
+    const grew = count > prevMessageCountRef.current;
+    prevMessageCountRef.current = count;
+
+    if (!didInitialScrollRef.current) {
+      if (count > 0) {
+        didInitialScrollRef.current = true;
+        el.scrollTop = el.scrollHeight; // instant on first load
+      }
+      return;
+    }
+
+    const lastRole = sortedMessages[count - 1]?.role;
+    const ownMessage = Boolean(pendingUserText) || (grew && lastRole === 'user');
+    if (!grew && !pendingUserText && !sending) return;
+    if (!grew && !ownMessage) return; // typing indicator alone: no yank
+
+    const action = decideScrollAction({
+      ownMessage,
+      wasNearBottom: stickToBottomRef.current,
+    });
+    if (action === 'scroll') {
+      stickToBottomRef.current = true;
+      setShowNewMessagePill(false);
+      // Next frame, after the new bubble has laid out.
+      requestAnimationFrame(() =>
+        scrollContainerToBottom(transcriptRef.current, prefersReducedMotion()),
+      );
+    } else {
+      setShowNewMessagePill(true);
+    }
+  }, [sortedMessages, pendingUserText, sending]);
+
+  const handleTranscriptScroll = () => {
+    const el = transcriptRef.current;
+    if (!el) return;
+    stickToBottomRef.current = isNearBottom(el);
+    if (stickToBottomRef.current) setShowNewMessagePill(false);
+  };
+
+  const jumpToLatest = () => {
+    stickToBottomRef.current = true;
+    setShowNewMessagePill(false);
+    scrollContainerToBottom(transcriptRef.current, prefersReducedMotion());
+  };
 
   useEffect(() => {
     const el = composerRef.current;
@@ -930,8 +992,14 @@ export default function AIChat({
             </p>
           )}
 
-          {/* Scrollable Message Transcript */}
-          <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto overscroll-contain px-3 py-3 sm:px-6">
+          {/* Scrollable Message Transcript (only this container scrolls) */}
+          <div className="relative flex min-h-0 flex-1 flex-col">
+          <div
+            ref={transcriptRef}
+            onScroll={handleTranscriptScroll}
+            data-testid="chat-transcript"
+            className="min-h-0 flex-1 space-y-2.5 overflow-y-auto overscroll-contain px-3 py-3 sm:px-6"
+          >
             {sortedMessages.length === 0 && !loading && (
               <div className="py-2 text-center">
                 <EmptyState
@@ -1092,7 +1160,17 @@ export default function AIChat({
                 </div>
               </div>
             )}
-            <div ref={bottomRef} />
+          </div>
+          {showNewMessagePill && (
+            <button
+              type="button"
+              onClick={jumpToLatest}
+              data-testid="new-message-pill"
+              className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full border border-glow-400/50 bg-night-900/95 px-4 py-2 text-xs font-semibold text-glow-300 shadow-lg hover:bg-night-800"
+            >
+              New message ↓
+            </button>
+          )}
           </div>
 
           {/* Mobile Quick Prompts Drawer (when toggled) */}
@@ -1194,7 +1272,11 @@ export default function AIChat({
                   }
                 }}
                 placeholder="Write what's on your mind…"
-                disabled={sending || !canSend}
+                // Not disabled while sending: disabling the focused
+                // textarea closes the mobile keyboard and the layout
+                // jump looks like the chat scrolling up. Sending itself
+                // is guarded in sendWithOverride.
+                disabled={!canSend}
                 aria-label="Chat message"
                 className="!w-auto min-w-0 flex-1 resize-none overflow-y-auto !rounded-2xl !py-2.5 max-h-32 text-sm"
               />
