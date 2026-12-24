@@ -29,6 +29,10 @@ We expect everyone who participates to follow our [Code of Conduct](CODE_OF_COND
    branch protection does not enforce it yet. If your pull request
    predates CI and has no run, push an update to trigger the check.
 
+## Good First Issues: One Per Person
+
+**Good first issues are for first-time contributors.** Please claim only **one** `good first issue`, and only if you have no merged PR in this repository yet. If you already have a merged PR here, please leave good first issues for newcomers and pick a regular `help wanted` issue instead — you are very welcome there. PRs that close a good first issue from someone who already has a merged PR (or another open good-first-issue PR) may be held so a new contributor can take it.
+
 ## How to Submit a Pull Request
 
 1. Create a focused branch from `main` (e.g., `fix/episode-validation` or `docs/contributing-guide`).
