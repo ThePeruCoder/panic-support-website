@@ -14,6 +14,10 @@
 
 *Guest mode opens instantly: tap “I need help now” for calming tools without an account.*
 
+[![Panic Support home screen](public/social-preview.png)](https://anotherpanicattack.web.app/)
+
+**⭐ If this helps you or someone you love, please [star the repo](https://github.com/hasan2733/panic-support-website) — it helps people in panic find it.**
+
 </div>
 
 > **Safety note:** This app is a support tool, not medical advice, not a diagnosis, and not a replacement for professional treatment. If you are in crisis, please contact local emergency services or a trusted person.
