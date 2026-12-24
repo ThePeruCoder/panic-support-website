@@ -60,7 +60,7 @@ service cloud.firestore {
       return collection in [
         'thoughtRecords', 'episodes', 'reflections', 'practiceSessions',
         'favorites', 'faithNotes', 'chatMessages', 'plans', 'copingCards',
-        'moodLogs', 'sleepLogs', 'settings', 'exposureSteps'
+        'moodLogs', 'sleepLogs', 'settings', 'exposureSteps', 'dailyCheckins'
       ];
     }
     function validCreatedAt(data) {

@@ -38,6 +38,7 @@ import { isAboutLocation } from './lib/aboutRoute';
 const Dashboard = lazy(() => import('./components/Dashboard'));
 const PanicMode = lazy(() => import('./components/PanicMode'));
 const EpisodeTracker = lazy(() => import('./components/EpisodeTracker'));
+const DailyCheckIn = lazy(() => import('./components/DailyCheckIn'));
 const FaithCorner = lazy(() => import('./components/FaithCorner'));
 const LearningLibrary = lazy(() => import('./components/LearningLibrary'));
 const PracticeStudio = lazy(() => import('./components/PracticeStudio'));
@@ -284,6 +285,8 @@ function Shell() {
 
   const renderMore = () => {
     switch (moreView) {
+      case 'checkin':
+        return <DailyCheckIn />;
       case 'episodes':
         return <EpisodeTracker />;
       case 'faith':

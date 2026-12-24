@@ -13,6 +13,7 @@ export const PINNABLE_TOOLS = [
   'notes',
   'practice',
   'chat',
+  'checkin',
   'faith',
   'episodes',
   'hospitals',

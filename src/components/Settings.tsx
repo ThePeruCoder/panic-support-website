@@ -2,6 +2,7 @@
  * Settings: Appearance, AI chat provider & key/presets, Safety plan,
  * Trusted relatives/friends contacts, data export, delete-all, and sign out.
  */
+import { clearLocalFeatureData } from '../lib/checkin';
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { THEMES, useAppearance, type Theme } from '../context/AppearanceContext';
@@ -770,6 +771,7 @@ export default function Settings() {
     setDeleteError('');
     try {
       await wipeUserData(uid);
+      clearLocalFeatureData(uid);
     } catch {
       setDeleteError('Your stored data could not be fully deleted, so the account was NOT deleted. Check your connection and try again.');
       setDeleteBusy(false);
@@ -810,6 +812,7 @@ export default function Settings() {
     localStorage.removeItem(`psw_trusted_contacts_enc_${uid}`);
     localStorage.removeItem(`psw_support_messages_enc_${uid}`);
     localStorage.removeItem(REMINDER_STORAGE_KEY);
+    clearLocalFeatureData(uid);
     window.dispatchEvent(new Event(REMINDER_CHANGED_EVENT));
     setReminder({ ...DEFAULT_REMINDER });
     setTrustedList([]);

@@ -171,4 +171,4 @@ export type WithId<T> = T & { id: string };
 export type TabId = 'home' | 'journal' | 'practice' | 'learn' | 'chat' | 'more';
 
 /** Secondary screens reachable from the "More" menu. */
-export type MoreView = 'episodes' | 'faith' | 'settings' | 'emergency-map' | null;
+export type MoreView = 'checkin' | 'episodes' | 'faith' | 'settings' | 'emergency-map' | null;

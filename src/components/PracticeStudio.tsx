@@ -16,6 +16,7 @@ import {
   type TechniqueCategory,
 } from '../data/techniques';
 import CalmGames from './CalmGames';
+import DramaTriangleGame from './DramaTriangleGame';
 import { AdminNoteCards } from './AdminNoteCards';
 import { useSiteContent } from '../hooks/useSiteContent';
 import { Card, Chip, EmptyState, Field, GhostButton, LoadErrorNotice, PageHeader, PrimaryButton, SafetyNote, Screen, SectionTitle, confirmDialog } from './ui';
@@ -807,8 +808,9 @@ export default function PracticeStudio() {
       </div>
 
       {(section === 'all' || section === 'games') && (
-        <div className="mb-8">
+        <div className="mb-8 grid gap-6">
           <CalmGames />
+          <DramaTriangleGame />
         </div>
       )}
 

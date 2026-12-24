@@ -44,6 +44,7 @@ const DESKTOP_ENTRIES: NavEntry[] = [
   { tab: 'practice', labelKey: 'nav.practice', Icon: IconLeaf },
   { tab: 'learn', labelKey: 'nav.learn', Icon: IconBook },
   { tab: 'chat', labelKey: 'nav.chat', Icon: IconChat },
+  { view: 'checkin', labelKey: 'nav.checkin', Icon: IconLeaf },
   { view: 'episodes', labelKey: 'nav.episodes', Icon: IconChart },
   { view: 'faith', labelKey: 'nav.faith', Icon: IconHands },
   { view: 'emergency-map', labelKey: 'nav.hospitals', Icon: IconGround },
@@ -56,6 +57,7 @@ const MORE_ITEMS: {
   hintKey: StringKey;
   Icon: ComponentType<{ className?: string }>;
 }[] = [
+  { view: 'checkin', labelKey: 'nav.checkin', hintKey: 'nav.checkinHint', Icon: IconLeaf },
   { view: 'episodes', labelKey: 'nav.episodes', hintKey: 'nav.episodesHint', Icon: IconChart },
   { view: 'faith', labelKey: 'nav.faith', hintKey: 'nav.faithHint', Icon: IconHands },
   { view: 'emergency-map', labelKey: 'nav.hospitals', hintKey: 'nav.hospitalsHint', Icon: IconGround },

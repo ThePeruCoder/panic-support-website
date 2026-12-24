@@ -281,6 +281,13 @@ export default function Dashboard({
             action: () => onMore('faith'),
           },
           {
+            id: 'checkin' as const,
+            title: t('dash.cardCheckinTitle'),
+            body: t('dash.cardCheckinBody'),
+            Icon: IconLeaf,
+            action: () => onMore('checkin'),
+          },
+          {
             id: 'episodes' as const,
       title: t('dash.cardEpisodesTitle'),
             body: t('dash.cardEpisodesBody'),
