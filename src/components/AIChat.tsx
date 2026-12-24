@@ -870,7 +870,7 @@ export default function AIChat({
                   aria-pressed={provider === 'keyless'}
                   className={`min-h-11 rounded-xl px-3.5 text-xs font-semibold transition-colors ${
                     provider === 'keyless'
-                      ? 'bg-glow-400 text-night-950 shadow-sm'
+                      ? 'bg-glow-400 text-on-accent shadow-sm'
                       : 'text-mist-500 hover:text-mist-100'
                   }`}
                 >
@@ -882,7 +882,7 @@ export default function AIChat({
                   aria-pressed={provider === 'own-key'}
                   className={`min-h-11 rounded-xl px-3.5 text-xs font-semibold transition-colors ${
                     provider === 'own-key'
-                      ? 'bg-glow-400 text-night-950 shadow-sm'
+                      ? 'bg-glow-400 text-on-accent shadow-sm'
                       : 'text-mist-500 hover:text-mist-100'
                   }`}
                 >
@@ -977,7 +977,7 @@ export default function AIChat({
               <button
                 type="button"
                 onClick={onSettings}
-                className="shrink-0 rounded-xl bg-glow-400 px-3 py-2 text-xs font-semibold text-night-950 hover:bg-glow-300"
+                className="shrink-0 rounded-xl bg-glow-400 px-3 py-2 text-xs font-semibold text-on-accent hover:bg-glow-300"
               >
                 Settings
               </button>
@@ -1125,7 +1125,7 @@ export default function AIChat({
 
             {sending && pendingUserText && (
               <div className="flex justify-end" data-testid="pending-user-message">
-                <div className="max-w-[92%] sm:max-w-[85%] whitespace-pre-wrap rounded-3xl rounded-br-lg bg-glow-400/90 px-4 py-3 text-sm text-night-950 opacity-80">
+                <div className="max-w-[92%] sm:max-w-[85%] whitespace-pre-wrap rounded-3xl rounded-br-lg bg-glow-400/90 px-4 py-3 text-sm text-on-accent opacity-80">
                   {pendingUserText}
                 </div>
               </div>
@@ -1286,7 +1286,7 @@ export default function AIChat({
                 disabled={sending || !canSend || !input.trim()}
                 aria-label={sending ? 'Sending' : 'Send'}
                 aria-busy={sending}
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-glow-400 text-night-950 hover:bg-glow-300 disabled:opacity-45"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-glow-400 text-on-accent hover:bg-glow-300 disabled:opacity-45"
               >
                 {sending ? (
                   <div className="h-4 w-4 animate-spin rounded-full border-2 border-night-950/30 border-t-night-950" />

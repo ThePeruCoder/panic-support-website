@@ -98,7 +98,7 @@ export default function WorryBalloon() {
         type="button"
         onClick={release}
         disabled={!text.trim()}
-        className="min-h-11 rounded-2xl bg-glow-400 px-5 text-sm font-semibold text-night-950 hover:bg-glow-300 disabled:opacity-50"
+        className="min-h-11 rounded-2xl bg-glow-400 px-5 text-sm font-semibold text-on-accent hover:bg-glow-300 disabled:opacity-50"
       >
         {t('worry.float')}
       </button>

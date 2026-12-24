@@ -16,6 +16,8 @@
   --color-mist-50: #1d2b24;
   --color-mist-100: #29382f;
   --color-mist-300: #4f6257;
+  --color-mist-400: #4e6055;
+  --color-on-accent: #ffffff;
   --color-mist-500: #55685a;
   --color-mist-600: #596d61;
   --color-softblue-300: #466d86;
@@ -92,6 +94,8 @@ html[data-theme="night"] {
   --color-mist-50: #f2f6f0;
   --color-mist-100: #e1eae1;
   --color-mist-300: #c0d0c3;
+  --color-mist-400: #b1c4b5;
+  --color-on-accent: #14231a;
   --color-mist-500: #a1b4a5;
   --color-mist-600: #8da292;
   --color-primary-500: #6d9f80;
@@ -130,6 +134,8 @@ html[data-theme="read"] {
   --color-mist-50: #302b20;
   --color-mist-100: #403a2d;
   --color-mist-300: #5e5646;
+  --color-mist-400: #5c5344;
+  --color-on-accent: #ffffff;
   --color-mist-500: #625a4a;
   --color-mist-600: #655d4d;
   --color-primary-500: #71835a;
@@ -169,6 +175,8 @@ html[data-theme="ocean"] {
   --color-mist-50: #16303a;
   --color-mist-100: #21414d;
   --color-mist-300: #3d5c66;
+  --color-mist-400: #3f5e68;
+  --color-on-accent: #ffffff;
   --color-mist-500: #44626c;
   --color-mist-600: #49656e;
   --color-softblue-300: #35617e;
@@ -213,6 +221,8 @@ html[data-theme="sage"] {
   --color-mist-50: #22331f;
   --color-mist-100: #2e4229;
   --color-mist-300: #4c6047;
+  --color-mist-400: #4e634a;
+  --color-on-accent: #ffffff;
   --color-mist-500: #50644b;
   --color-mist-600: #54684f;
   --color-softblue-300: #466d86;
@@ -257,6 +267,8 @@ html[data-theme="lavender"] {
   --color-mist-50: #2c2740;
   --color-mist-100: #3a3452;
   --color-mist-300: #574f73;
+  --color-mist-400: #574e75;
+  --color-on-accent: #ffffff;
   --color-mist-500: #5a5178;
   --color-mist-600: #5f5680;
   --color-softblue-300: #4a6390;
@@ -301,6 +313,8 @@ html[data-theme="rose"] {
   --color-mist-50: #3a2428;
   --color-mist-100: #4a3034;
   --color-mist-300: #6b4a4e;
+  --color-mist-400: #65484c;
+  --color-on-accent: #ffffff;
   --color-mist-500: #6f4f53;
   --color-mist-600: #735356;
   --color-softblue-300: #466d86;
@@ -345,6 +359,8 @@ html[data-theme="midnight"] {
   --color-mist-50: #eef4fb;
   --color-mist-100: #dbe7f4;
   --color-mist-300: #b4c7dd;
+  --color-mist-400: #aec2d8;
+  --color-on-accent: #0d1a2e;
   --color-mist-500: #a3b9d1;
   --color-mist-600: #93abc6;
   --color-softblue-300: #a8c8dd;

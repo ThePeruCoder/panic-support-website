@@ -1045,7 +1045,7 @@ export default function Settings() {
                 <button
                   onClick={saveKey}
                   disabled={!key.trim()}
-                  className="shrink-0 rounded-2xl bg-glow-400 px-4 font-semibold text-night-950 hover:bg-glow-300 disabled:opacity-50"
+                  className="shrink-0 rounded-2xl bg-glow-400 px-4 font-semibold text-on-accent hover:bg-glow-300 disabled:opacity-50"
                 >
                   Save
                 </button>
@@ -1820,7 +1820,7 @@ export default function Settings() {
                     <button
                       onClick={doWipe}
                       disabled={wipeWord !== 'DELETE' || wipeBusy}
-                      className="w-full rounded-2xl bg-rosesoft-300/80 px-4 py-2.5 text-sm font-semibold text-night-950 hover:bg-rosesoft-300 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="w-full rounded-2xl bg-rosesoft-300/80 px-4 py-2.5 text-sm font-semibold text-on-accent hover:bg-rosesoft-300 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       {wipeBusy ? 'Deleting…' : 'Yes, delete everything'}
                     </button>
@@ -1876,7 +1876,7 @@ export default function Settings() {
                 type="button"
                 onClick={() => void doDeleteAccount()}
                 disabled={deleteWord !== 'DELETE' || deleteBusy}
-                className="w-full rounded-2xl bg-rosesoft-300/80 px-4 py-2.5 text-sm font-semibold text-night-950 disabled:cursor-not-allowed disabled:opacity-40"
+                className="w-full rounded-2xl bg-rosesoft-300/80 px-4 py-2.5 text-sm font-semibold text-on-accent disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {deleteBusy ? 'Deleting…' : 'Delete my account permanently'}
               </button>

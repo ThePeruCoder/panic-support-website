@@ -353,7 +353,7 @@ export default function Dashboard({
           <button
             type="button"
             onClick={onPanic}
-            className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-glow-400 px-7 text-base font-semibold text-night-950 shadow-[0_10px_28px_rgba(36,56,43,0.16)] transition-transform hover:bg-glow-300 active:scale-[0.99]"
+            className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-glow-400 px-7 text-base font-semibold text-on-accent shadow-[0_10px_28px_rgba(36,56,43,0.16)] transition-transform hover:bg-glow-300 active:scale-[0.99]"
           >
             <IconHelp className="h-5 w-5" />
             {t('games.calmNow')}
@@ -398,9 +398,9 @@ export default function Dashboard({
 
       <LoadErrorNotice message={loadError} />
 
-      <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
         {/* Left column: one feature grid + timed reflection */}
-        <section className="space-y-10">
+        <section className="min-w-0 space-y-8">
           <div>
             <SectionTitle sub={t('dash.whatNeedSub')}>
               {t('dash.whatNeed')}
@@ -453,7 +453,7 @@ export default function Dashboard({
             </Card>
           ) : (
             <Card className="border-glow-400/25 bg-glow-500/10">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-glow-300">
                   {windowLabel} · {t('dash.quoteAuto')}
                 </p>
@@ -539,10 +539,34 @@ export default function Dashboard({
               )}
             </Card>
           )}
+
+          <div>
+            <SectionTitle>{t('dash.smallStep')}</SectionTitle>
+            <Card className="border-glow-400/25 bg-glow-500/10">
+              <p className="mb-4 leading-relaxed text-mist-100">{smallStep}</p>
+              <button
+                onClick={markStepDone}
+                disabled={stepDoneToday || markingStep}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-glow-400/35 bg-glow-400/15 px-4 py-2 text-sm font-medium text-glow-300 hover:bg-glow-400/25 disabled:opacity-60"
+              >
+                <IconCheck className="h-4 w-4" />
+                {stepDoneToday ? t('dash.doneToday') : markingStep ? t('dash.saving') : t('dash.markDone')}
+              </button>
+              {stepError && (
+                <p role="alert" className="mt-2 text-xs leading-relaxed text-rosesoft-300">
+                  {stepError}
+                </p>
+              )}
+              <p className="mt-3 text-xs leading-relaxed text-mist-500">
+                {t('dash.smallStepNote')}
+              </p>
+            </Card>
+          </div>
+
         </section>
 
-        {/* Right column: pinned tools, progress, small step, sleep log */}
-        <section className="space-y-10">
+        {/* Right column: pinned tools, progress, sleep log */}
+        <section className="min-w-0 space-y-8">
           <Card>
             <Toolbox
               tools={needCards.flatMap((c) =>
@@ -586,29 +610,6 @@ export default function Dashboard({
                 />
               </>
             )}
-          </div>
-
-          <div>
-            <SectionTitle>{t('dash.smallStep')}</SectionTitle>
-            <Card className="border-glow-400/25 bg-glow-500/10">
-              <p className="mb-4 leading-relaxed text-mist-100">{smallStep}</p>
-              <button
-                onClick={markStepDone}
-                disabled={stepDoneToday || markingStep}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-glow-400/35 bg-glow-400/15 px-4 py-2 text-sm font-medium text-glow-300 hover:bg-glow-400/25 disabled:opacity-60"
-              >
-                <IconCheck className="h-4 w-4" />
-                {stepDoneToday ? t('dash.doneToday') : markingStep ? t('dash.saving') : t('dash.markDone')}
-              </button>
-              {stepError && (
-                <p role="alert" className="mt-2 text-xs leading-relaxed text-rosesoft-300">
-                  {stepError}
-                </p>
-              )}
-              <p className="mt-3 text-xs leading-relaxed text-mist-500">
-                {t('dash.smallStepNote')}
-              </p>
-            </Card>
           </div>
 
           <div>

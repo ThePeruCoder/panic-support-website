@@ -224,7 +224,7 @@ export default function SoundGarden() {
           type="button"
           onClick={listening ? () => stopListening() : startListening}
           aria-pressed={listening}
-          className="min-h-11 rounded-2xl bg-glow-400 px-5 text-sm font-semibold text-night-950 hover:bg-glow-300"
+          className="min-h-11 rounded-2xl bg-glow-400 px-5 text-sm font-semibold text-on-accent hover:bg-glow-300"
         >
           {listening ? t('garden.stopListening') : t('garden.listen')}
         </button>

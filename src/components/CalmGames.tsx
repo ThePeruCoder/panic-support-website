@@ -436,7 +436,7 @@ export default function CalmGames({ compact = false }: { compact?: boolean }) {
       <button
         type="button"
         onClick={() => setTab('reset')}
-        className="mb-4 flex min-h-16 w-full flex-col items-center justify-center rounded-3xl bg-glow-400 px-4 py-3 text-night-950 transition-colors hover:bg-glow-300"
+        className="mb-4 flex min-h-16 w-full flex-col items-center justify-center rounded-3xl bg-glow-400 px-4 py-3 text-on-accent transition-colors hover:bg-glow-300"
       >
         <span className="text-base font-bold">{t('games.calmNow')}</span>
         <span className="text-xs font-medium opacity-80">{t('games.calmNowHint')}</span>

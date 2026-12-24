@@ -335,7 +335,7 @@ export default function ThoughtJournal() {
                     aria-pressed={mode === 'quick'}
                     className={`min-h-9 rounded-xl px-3 text-xs font-semibold ${
                       mode === 'quick'
-                        ? 'bg-glow-400 text-night-950'
+                        ? 'bg-glow-400 text-on-accent'
                         : 'text-mist-500 hover:text-mist-100'
                     }`}
                   >
@@ -350,7 +350,7 @@ export default function ThoughtJournal() {
                     aria-pressed={mode === 'cbt'}
                     className={`min-h-9 rounded-xl px-3 text-xs font-semibold ${
                       mode === 'cbt'
-                        ? 'bg-glow-400 text-night-950'
+                        ? 'bg-glow-400 text-on-accent'
                         : 'text-mist-500 hover:text-mist-100'
                     }`}
                   >

@@ -105,8 +105,8 @@ export function MotivationalNoteControls({
   };
 
   return (
-    <div className="mt-4 border-t border-night-700/60 pt-3">
-      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Motivational note tone">
+    <div className="mt-5 border-t border-night-700/60 pt-4">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Motivational note tone">
         {TONES.map((tone) => (
           <button
             key={tone}
@@ -114,7 +114,7 @@ export function MotivationalNoteControls({
             disabled={loading}
             aria-pressed={prefs.tone === tone}
             onClick={() => { void update({ tone }); onToneChange(); }}
-            className={`min-h-9 rounded-full border px-2.5 py-1 text-[11px] font-medium capitalize disabled:opacity-50 ${
+            className={`min-h-10 rounded-full border px-3.5 py-2 text-xs font-medium capitalize disabled:opacity-50 ${
               prefs.tone === tone
                 ? 'border-glow-400 bg-glow-500/20 text-glow-300'
                 : 'border-night-700 text-mist-500'
@@ -123,7 +123,7 @@ export function MotivationalNoteControls({
             {tone}
           </button>
         ))}
-        <span className="mx-1 hidden h-4 w-px bg-night-700 sm:block" aria-hidden="true" />
+        <span className="mx-1 hidden h-5 w-px bg-night-700 lg:block" aria-hidden="true" />
         <button
           type="button"
           disabled={loading}
@@ -133,14 +133,14 @@ export function MotivationalNoteControls({
               ? prefs.favoriteIds.filter((id) => id !== note.id)
               : [...prefs.favoriteIds, note.id],
           })}
-          className="min-h-9 rounded-full border border-night-700 px-2.5 py-1 text-[11px] font-medium text-mist-300 disabled:opacity-50"
+          className="min-h-10 rounded-full border border-night-700 px-3.5 py-2 text-xs font-medium text-mist-300 disabled:opacity-50"
         >
           {isFavorite ? '♥ Saved' : '♡ Save favourite'}
         </button>
         <button
           type="button"
           onClick={() => void copy(note.text)}
-          className="min-h-9 rounded-full border border-night-700 px-2.5 py-1 text-[11px] font-medium text-mist-300"
+          className="min-h-10 rounded-full border border-night-700 px-3.5 py-2 text-xs font-medium text-mist-300"
         >
           Copy note
         </button>
@@ -148,7 +148,7 @@ export function MotivationalNoteControls({
           type="button"
           disabled={loading}
           onClick={() => void update({ hidden: true })}
-          className="min-h-9 rounded-full border border-night-700 px-2.5 py-1 text-[11px] font-medium text-mist-500 disabled:opacity-50"
+          className="min-h-10 rounded-full border border-night-700 px-3.5 py-2 text-xs font-medium text-mist-500 disabled:opacity-50"
         >
           Hide
         </button>

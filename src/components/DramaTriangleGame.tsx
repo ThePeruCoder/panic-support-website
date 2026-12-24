@@ -278,7 +278,8 @@ export default function DramaTriangleGame() {
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {(Object.keys(ROLES) as Role[]).map((role) => (
               <div key={role} className="rounded-2xl border border-night-700/60 p-4">
-                <h3 className="font-semibold" style={{ color: ROLE_COLOR[role] }}>
+                <h3 className="font-semibold text-mist-100">
+                  <span className="mr-2 inline-block h-3 w-3 rounded-full align-middle" style={{ background: ROLE_COLOR[role] }} />
                   {ROLES[role].name[lang]}
                 </h3>
                 <p className="mt-1 text-sm text-mist-300">{ROLES[role].short[lang]}</p>

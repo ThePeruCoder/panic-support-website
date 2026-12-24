@@ -313,7 +313,7 @@ export default function DailyCheckIn() {
                 'Practice ট্যাবে Drama Triangle ভূমিকা অনুশীলন করুন (Mind-game practice), আর সংরক্ষিত চেক-ইন থেকে সাপ্তাহিক, মাসিক বা বার্ষিক প্রতিবেদন বানিয়ে প্রিন্ট বা PDF হিসেবে সংরক্ষণ করুন।')}
             </p>
             <button type="button" onClick={() => setTab('report')}
-              className="mt-3 rounded-full bg-glow-500/25 px-4 py-2 text-sm font-semibold text-glow-200">
+              className="mt-3 rounded-full bg-glow-500/25 px-4 py-2 text-sm font-semibold text-glow-300">
               {L(lang, 'Open my report', 'আমার প্রতিবেদন খুলুন')}
             </button>
           </Card>
@@ -352,7 +352,7 @@ export default function DailyCheckIn() {
                   'এখনো চেক-ইন নেই, তাই সত্যি করে প্রতিবেদন দেওয়ার কিছু নেই। প্রথম ২ মিনিটের চেক-ইন করুন, প্রতিবেদন প্রকৃত সংরক্ষিত দিন থেকেই গড়ে উঠবে — আমরা কখনো নমুনা তথ্য ভরি না।')}
               </p>
               <button type="button" onClick={() => setTab('checkin')}
-                className="mt-3 rounded-full bg-glow-500/25 px-4 py-2 text-sm font-semibold text-glow-200">
+                className="mt-3 rounded-full bg-glow-500/25 px-4 py-2 text-sm font-semibold text-glow-300">
                 {L(lang, 'Start check-in', 'চেক-ইন শুরু করুন')}
               </button>
             </Card>
