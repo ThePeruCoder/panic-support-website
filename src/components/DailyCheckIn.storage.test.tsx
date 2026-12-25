@@ -54,6 +54,18 @@ const checkIn = (date: string, note: string): CheckIn => ({
   updatedAt: 1,
 });
 
+// Seeds fake check-in fixtures into localStorage and returns the raw value,
+// so tests can assert another scope's stored value stayed byte-identical.
+// The suppression below is justified: this is test-only fixture data built by
+// checkIn() above ('guest-note', 'a-note', ...), never real user data, so no
+// sensitive information is stored in clear text here.
+const seedCheckIns = (key: string, entries: CheckIn[]): string => {
+  const raw = JSON.stringify(entries);
+  // codeql[js/clear-text-storage-of-sensitive-data]
+  localStorage.setItem(key, raw);
+  return raw;
+};
+
 const setUser = (uid: string | null) =>
   vi
     .mocked(useAuth)
@@ -83,10 +95,7 @@ describe('DailyCheckIn account-scoped storage', () => {
   });
 
   it('a signed-in account does not see guest check-ins', () => {
-    localStorage.setItem(
-      'psw_daily_checkins_guest',
-      JSON.stringify([checkIn(today, 'guest-note')]),
-    );
+    seedCheckIns('psw_daily_checkins_guest', [checkIn(today, 'guest-note')]);
     localStorage.setItem('psw_checkin_learned_user-a', '1');
     setUser('user-a');
     render(<DailyCheckIn />);
@@ -99,10 +108,7 @@ describe('DailyCheckIn account-scoped storage', () => {
   });
 
   it("a guest does not see a signed-in account's local or synced check-ins", () => {
-    localStorage.setItem(
-      'psw_daily_checkins_user-a',
-      JSON.stringify([checkIn(today, 'account-note')]),
-    );
+    seedCheckIns('psw_daily_checkins_user-a', [checkIn(today, 'account-note')]);
     setCloud({
       'user-a': [{ ...checkIn(today, 'account-cloud-note'), id: today }],
     });
@@ -117,10 +123,7 @@ describe('DailyCheckIn account-scoped storage', () => {
   });
 
   it('two accounts stay separate: switching shows only the selected scope', () => {
-    localStorage.setItem(
-      'psw_daily_checkins_user-a',
-      JSON.stringify([checkIn(today, 'a-note')]),
-    );
+    seedCheckIns('psw_daily_checkins_user-a', [checkIn(today, 'a-note')]);
     setCloud({ 'user-b': [{ ...checkIn(today, 'b-cloud-note'), id: today }] });
     localStorage.setItem('psw_checkin_learned_user-a', '1');
     localStorage.setItem('psw_checkin_learned_user-b', '1');
@@ -141,10 +144,12 @@ describe('DailyCheckIn account-scoped storage', () => {
   });
 
   it("saving writes only to the current account's key", async () => {
-    const bBefore = JSON.stringify([checkIn(yesterday, 'b-note')]);
-    const guestBefore = JSON.stringify([checkIn(yesterday, 'guest-note')]);
-    localStorage.setItem('psw_daily_checkins_user-b', bBefore);
-    localStorage.setItem('psw_daily_checkins_guest', guestBefore);
+    const bBefore = seedCheckIns('psw_daily_checkins_user-b', [
+      checkIn(yesterday, 'b-note'),
+    ]);
+    const guestBefore = seedCheckIns('psw_daily_checkins_guest', [
+      checkIn(yesterday, 'guest-note'),
+    ]);
     localStorage.setItem('psw_checkin_learned_user-a', '1');
     setUser('user-a');
     render(<DailyCheckIn />);
@@ -173,12 +178,10 @@ describe('DailyCheckIn account-scoped storage', () => {
   });
 
   it("deleting a day removes it only from the current account's key", async () => {
-    const guestBefore = JSON.stringify([checkIn(today, 'guest-note')]);
-    localStorage.setItem('psw_daily_checkins_guest', guestBefore);
-    localStorage.setItem(
-      'psw_daily_checkins_user-a',
-      JSON.stringify([checkIn(today, 'a-note')]),
-    );
+    const guestBefore = seedCheckIns('psw_daily_checkins_guest', [
+      checkIn(today, 'guest-note'),
+    ]);
+    seedCheckIns('psw_daily_checkins_user-a', [checkIn(today, 'a-note')]);
     localStorage.setItem('psw_checkin_learned_user-a', '1');
     setUser('user-a');
     render(<DailyCheckIn />);
@@ -191,10 +194,7 @@ describe('DailyCheckIn account-scoped storage', () => {
   });
 
   it('legacy unscoped check-ins and learned flag are removed, never shown or merged', () => {
-    localStorage.setItem(
-      'psw_daily_checkins',
-      JSON.stringify([checkIn(today, 'legacy-note')]),
-    );
+    seedCheckIns('psw_daily_checkins', [checkIn(today, 'legacy-note')]);
     localStorage.setItem('psw_checkin_learned', '1');
     const { rerender } = render(<DailyCheckIn />);
     // Guest: the legacy learned flag is ignored, so the Learn tab comes first.
