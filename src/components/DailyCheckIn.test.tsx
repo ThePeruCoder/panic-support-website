@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import DailyCheckIn from './DailyCheckIn';
+import { readLocalCheckIns } from '../lib/checkinStorage';
+import { installFakeIndexedDb } from '../test/fakeIndexedDb';
 
 vi.mock('../context/AuthContext', () => ({
   useAuth: () => ({ user: null }),
@@ -13,6 +15,10 @@ vi.mock('../i18n/LanguageContext', () => ({
 }));
 
 describe('DailyCheckIn', () => {
+  beforeAll(() => {
+    installFakeIndexedDb();
+  });
+
   it('first-time user lands on Learn with plain explanations', () => {
     localStorage.clear();
     render(<DailyCheckIn />);
@@ -22,7 +28,7 @@ describe('DailyCheckIn', () => {
     expect(screen.getAllByText(/not a diagnosis/i).length).toBeGreaterThan(0);
   });
 
-  it('check-in tab shows time categories, 5 questions and save', () => {
+  it('check-in tab shows time categories, 5 questions and save', async () => {
     localStorage.setItem('psw_checkin_learned_guest', '1');
     render(<DailyCheckIn />);
     expect(screen.getByText(/Where did your waking time go/)).toBeInTheDocument();
@@ -31,8 +37,8 @@ describe('DailyCheckIn', () => {
     expect(screen.getAllByText(/Didn't come up today/)).toHaveLength(5);
     fireEvent.click(screen.getByRole('button', { name: /more Activities/i }));
     fireEvent.click(screen.getByRole('button', { name: /Save check-in/i }));
-    expect(screen.getByRole('status')).toHaveTextContent(/Saved/);
-    const saved = JSON.parse(localStorage.getItem('psw_daily_checkins_guest') ?? '[]');
+    expect(await screen.findByRole('status', {}, { timeout: 5000 })).toHaveTextContent(/Saved/);
+    const saved = await readLocalCheckIns(null);
     expect(saved).toHaveLength(1);
     expect(saved[0].time.activities).toBe(0.5);
   });

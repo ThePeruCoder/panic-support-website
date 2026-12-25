@@ -3,7 +3,7 @@
  * panic fields, with Learn/context for first-time users and diagrams.
  * Local-first for guests; Firestore sync (dailyCheckins/{date}) when signed in.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useCollection } from '../hooks/useCollection';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -16,7 +16,6 @@ import {
   TIME_CATEGORIES,
   adjustTime,
   checkinLearnedKey,
-  checkinStorageKey,
   egogramItemsForDate,
   emptyTime,
   lastSevenCount,
@@ -30,6 +29,7 @@ import {
   type PanicFields,
   type TimeCategoryId,
 } from '../lib/checkin';
+import { readLocalCheckIns, writeLocalCheckIns } from '../lib/checkinStorage';
 import { CheckInTable, EgogramChart, TimeStackedBars } from './CheckInCharts';
 import { ReportView } from '../report/ReportView';
 import { toReportCheckins } from '../report/adapter';
@@ -41,18 +41,6 @@ import type { ReportPeriod } from '../report/types';
 import { Card, PageHeader, PrimaryButton, Screen, SectionTitle } from './ui';
 
 const L = (lang: Lang, en: string, bn: string) => (lang === 'bn' ? bn : en);
-function loadLocal(uid: string | null): CheckIn[] {
-  try {
-    // Legacy unscoped key (pre-release) is removed, never merged into an account.
-    localStorage.removeItem('psw_daily_checkins');
-    localStorage.removeItem('psw_checkin_learned');
-    const raw = localStorage.getItem(checkinStorageKey(uid));
-    const parsed = raw ? (JSON.parse(raw) as CheckIn[]) : [];
-    return Array.isArray(parsed) ? parsed.filter((c) => c && typeof c.date === 'string') : [];
-  } catch {
-    return [];
-  }
-}
 
 const emptyPanic = (): PanicFields => ({
   hadEpisode: false, caffeine: '', place: '', sensation: '',
@@ -90,16 +78,32 @@ function DailyCheckInScope() {
   const { items: faithNotes } = useCollection<FaithNote>(uid, 'faithNotes');
   const { items: reflections } = useCollection<Reflection>(uid, 'reflections');
   const [dramaTick, setDramaTick] = useState(0);
-  const [localItems, setLocalItems] = useState<CheckIn[]>(() => loadLocal(uid));
+  // Local check-ins are encrypted at rest, so loading is async. Until it
+  // finishes, save/delete re-read the stored entries first so a fast save
+  // can never overwrite entries that have not loaded yet.
+  const [localItems, setLocalItems] = useState<CheckIn[]>([]);
+  const [localLoaded, setLocalLoaded] = useState(false);
   const today = localDateKey();
   const [date, setDate] = useState(today);
   const [tab, setTab] = useState<Tab>(() =>
     localStorage.getItem(checkinLearnedKey(uid)) ? 'checkin' : 'learn',
   );
+  const draftDirty = useRef(false);
+  // Bumped on save/delete so a slow initial load cannot overwrite newer
+  // entries (or the saved message) when it finally resolves.
+  const localVersion = useRef(0);
   // Account switch / sign-out: reload only this scope's local data.
   useEffect(() => {
-    setLocalItems(loadLocal(uid));
+    let cancelled = false;
+    const versionAtLoad = localVersion.current;
+    setLocalLoaded(false);
     setTab(localStorage.getItem(checkinLearnedKey(uid)) ? 'checkin' : 'learn');
+    readLocalCheckIns(uid).then((entries) => {
+      if (cancelled || localVersion.current !== versionAtLoad) return;
+      setLocalItems(entries);
+      setLocalLoaded(true);
+    });
+    return () => { cancelled = true; };
   }, [uid]);
   const [draft, setDraft] = useState<CheckIn>(() => blankCheckIn(today));
   const [savedMsg, setSavedMsg] = useState('');
@@ -125,10 +129,20 @@ function DailyCheckInScope() {
   const hasReportData = checkins.length > 0 || hasAnyData(extraData);
 
   useEffect(() => {
+    draftDirty.current = false;
     const existing = checkins.find((c) => c.date === date);
     setDraft(existing ? { ...existing } : blankCheckIn(date));
     setSavedMsg('');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [date]);
+  useEffect(() => {
+    // When the encrypted local entries finish loading, show today's saved
+    // entry in the draft — unless the user already started editing.
+    if (!localLoaded || draftDirty.current) return;
+    const existing = checkins.find((c) => c.date === date);
+    if (existing) setDraft({ ...existing });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [localLoaded]);
 
   const items = egogramItemsForDate(date);
   const waking = wakingHours(draft.sleepHours);
@@ -136,7 +150,10 @@ function DailyCheckInScope() {
   const remaining = Math.round((waking - allocated) * 2) / 2;
   const weekCount = lastSevenCount(checkins, today);
 
-  const patch = (p: Partial<CheckIn>) => setDraft((d) => ({ ...d, ...p }));
+  const patch = (p: Partial<CheckIn>) => {
+    draftDirty.current = true;
+    setDraft((d) => ({ ...d, ...p }));
+  };
 
   async function save() {
     const now = Date.now();
@@ -151,16 +168,18 @@ function DailyCheckInScope() {
       createdAt: draft.createdAt || now,
       updatedAt: now,
     };
+    const base = localLoaded ? localItems : await readLocalCheckIns(uid);
     const nextLocal = [
-      ...localItems.filter((c) => c.date !== entry.date),
+      ...base.filter((c) => c.date !== entry.date),
       entry,
     ].sort((a, b) => a.date.localeCompare(b.date));
+    localVersion.current += 1;
     setLocalItems(nextLocal);
-    try {
-      localStorage.setItem(checkinStorageKey(uid), JSON.stringify(nextLocal));
-    } catch {
-      /* storage full/blocked: cloud save below may still work */
-    }
+    setLocalLoaded(true);
+    draftDirty.current = false;
+    // Encrypted at rest; if secure storage is unavailable the entry stays
+    // in memory and the cloud save below may still work.
+    await writeLocalCheckIns(uid, nextLocal);
     if (uid) {
       try {
         const { setUserDoc } = await import('../lib/db');
@@ -180,9 +199,13 @@ function DailyCheckInScope() {
   }
 
   async function deleteEntry() {
-    const nextLocal = localItems.filter((c) => c.date !== date);
+    const base = localLoaded ? localItems : await readLocalCheckIns(uid);
+    const nextLocal = base.filter((c) => c.date !== date);
+    localVersion.current += 1;
     setLocalItems(nextLocal);
-    try { localStorage.setItem(checkinStorageKey(uid), JSON.stringify(nextLocal)); } catch { /* ignore */ }
+    setLocalLoaded(true);
+    draftDirty.current = false;
+    await writeLocalCheckIns(uid, nextLocal);
     if (uid) {
       try {
         const { deleteItem } = await import('../lib/db');
@@ -406,7 +429,7 @@ function DailyCheckInScope() {
           <div className="flex flex-wrap gap-2">
             {[today, shiftDateKey(today, -1)].map((d, i) => (
               <button
-                key={d} type="button" onClick={() => setDate(d)}
+                key={d} type="button" onClick={() => { draftDirty.current = false; setDate(d); }}
                 className={`rounded-full px-4 py-2 text-sm font-semibold ${
                   date === d ? 'bg-glow-500/30 text-mist-100' : 'bg-night-800 text-mist-500'
                 }`}

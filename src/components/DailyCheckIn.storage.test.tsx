@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import DailyCheckIn from './DailyCheckIn';
 import { useAuth } from '../context/AuthContext';
 import { useCollection } from '../hooks/useCollection';
@@ -11,6 +11,8 @@ import {
   shiftDateKey,
   type DailyCheckIn as CheckIn,
 } from '../lib/checkin';
+import { readLocalCheckIns } from '../lib/checkinStorage';
+import { installFakeIndexedDb } from '../test/fakeIndexedDb';
 
 vi.mock('../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('../hooks/useCollection', () => ({ useCollection: vi.fn() }));
@@ -86,6 +88,10 @@ const setCloud = (byUid: Record<string, CloudCheckIn[]>) =>
   );
 
 describe('DailyCheckIn account-scoped storage', () => {
+  beforeAll(() => {
+    installFakeIndexedDb();
+  });
+
   beforeEach(() => {
     localStorage.clear();
     vi.mocked(setUserDoc).mockClear();
@@ -122,7 +128,7 @@ describe('DailyCheckIn account-scoped storage', () => {
     expect(screen.getByText(/No check-ins yet/)).toBeInTheDocument();
   });
 
-  it('two accounts stay separate: switching shows only the selected scope', () => {
+  it('two accounts stay separate: switching shows only the selected scope', async () => {
     seedCheckIns('psw_daily_checkins_user-a', [checkIn(today, 'a-note')]);
     setCloud({ 'user-b': [{ ...checkIn(today, 'b-cloud-note'), id: today }] });
     localStorage.setItem('psw_checkin_learned_user-a', '1');
@@ -130,17 +136,30 @@ describe('DailyCheckIn account-scoped storage', () => {
     localStorage.setItem('psw_checkin_learned_guest', '1');
     setUser('user-a');
     const { rerender } = render(<DailyCheckIn />);
-    expect(screen.getByLabelText(/One line about today/)).toHaveValue('a-note');
+    // Local entries are encrypted at rest and load asynchronously; the
+    // seeded clear-text entry migrates and then shows in the draft.
+    await waitFor(() =>
+      expect(screen.getByLabelText(/One line about today/)).toHaveValue(
+        'a-note',
+      ),
+    );
+    expect(localStorage.getItem('psw_daily_checkins_user-a')).not.toContain(
+      'a-note',
+    );
 
     setUser('user-b');
     rerender(<DailyCheckIn />);
-    expect(screen.getByLabelText(/One line about today/)).toHaveValue(
-      'b-cloud-note',
+    await waitFor(() =>
+      expect(screen.getByLabelText(/One line about today/)).toHaveValue(
+        'b-cloud-note',
+      ),
     );
 
     setUser(null);
     rerender(<DailyCheckIn />);
-    expect(screen.getByLabelText(/One line about today/)).toHaveValue('');
+    await waitFor(() =>
+      expect(screen.getByLabelText(/One line about today/)).toHaveValue(''),
+    );
   });
 
   it("saving writes only to the current account's key", async () => {
@@ -157,15 +176,17 @@ describe('DailyCheckIn account-scoped storage', () => {
       target: { value: 'a-new' },
     });
     fireEvent.click(screen.getByRole('button', { name: /Save check-in/ }));
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      /Saved\. Thank you/,
-    );
+    expect(
+      await screen.findByRole('status', {}, { timeout: 5000 }),
+    ).toHaveTextContent(/Saved\. Thank you/);
 
-    const saved = JSON.parse(
-      localStorage.getItem('psw_daily_checkins_user-a') ?? '[]',
-    );
+    const saved = await readLocalCheckIns('user-a');
     expect(saved).toHaveLength(1);
     expect(saved[0]).toMatchObject({ date: today, note: 'a-new' });
+    // Encrypted at rest: the note never appears in the stored value.
+    expect(localStorage.getItem('psw_daily_checkins_user-a')).not.toContain(
+      'a-new',
+    );
     expect(localStorage.getItem('psw_daily_checkins_user-b')).toBe(bBefore);
     expect(localStorage.getItem('psw_daily_checkins_guest')).toBe(guestBefore);
     expect(setUserDoc).toHaveBeenCalledTimes(1);
@@ -185,15 +206,22 @@ describe('DailyCheckIn account-scoped storage', () => {
     localStorage.setItem('psw_checkin_learned_user-a', '1');
     setUser('user-a');
     render(<DailyCheckIn />);
-    fireEvent.click(screen.getByRole('button', { name: /Delete this day/ }));
-    expect(localStorage.getItem('psw_daily_checkins_user-a')).toBe('[]');
+    fireEvent.click(
+      await screen.findByRole('button', { name: /Delete this day/ }),
+    );
+    await waitFor(async () =>
+      expect(await readLocalCheckIns('user-a')).toEqual([]),
+    );
+    expect(localStorage.getItem('psw_daily_checkins_user-a')).not.toContain(
+      'a-note',
+    );
     expect(localStorage.getItem('psw_daily_checkins_guest')).toBe(guestBefore);
     await waitFor(() =>
       expect(deleteItem).toHaveBeenCalledWith('user-a', 'dailyCheckins', today),
     );
   });
 
-  it('legacy unscoped check-ins and learned flag are removed, never shown or merged', () => {
+  it('legacy unscoped check-ins and learned flag are removed, never shown or merged', async () => {
     seedCheckIns('psw_daily_checkins', [checkIn(today, 'legacy-note')]);
     localStorage.setItem('psw_checkin_learned', '1');
     const { rerender } = render(<DailyCheckIn />);
@@ -208,11 +236,15 @@ describe('DailyCheckIn account-scoped storage', () => {
       target: { value: 'guest-new' },
     });
     fireEvent.click(screen.getByRole('button', { name: /Save check-in/ }));
-    const guest = JSON.parse(
-      localStorage.getItem('psw_daily_checkins_guest') ?? '[]',
-    );
+    expect(
+      await screen.findByRole('status', {}, { timeout: 5000 }),
+    ).toHaveTextContent(/Saved/);
+    const guest = await readLocalCheckIns(null);
     expect(guest).toHaveLength(1);
     expect(guest[0]).toMatchObject({ date: today, note: 'guest-new' });
+    expect(localStorage.getItem('psw_daily_checkins_guest')).not.toContain(
+      'guest-new',
+    );
 
     // Signed-in account: neither the legacy entry nor the guest entry is merged in.
     setUser('user-a');
